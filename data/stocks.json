@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T20:47:30.600Z",
+  "lastUpdated": "2026-12-04T10:28:41.353Z",
   "source": "Yahoo Finance",
   "totalTickers": 41,
   "failedCount": 0,
@@ -19,7 +19,7 @@
       "price": 336.7,
       "currency": "CLP",
       "change": 1.0655916,
-      "dividendYieldPct": 5.1,
+      "dividendYieldPct": 5.15,
       "payoutRatioPct": 70.96,
       "debtToEquity": 106.696,
       "earningsGrowthPct": 28.8,
@@ -29,7 +29,6 @@
       "fiftyTwoWeekHigh": 400,
       "exDividendDate": "2026-12-07T00:00:00.000Z",
       "sparkline": [
-        332.4,
         332.4,
         332.4,
         332.4,
@@ -91,7 +90,7 @@
         336,
         336,
         336,
-        336.7
+        333
       ],
       "scoreDividendo": 6.2,
       "scoreCrecimiento": 5.8,
@@ -107,7 +106,7 @@
       "price": 4972,
       "currency": "CLP",
       "change": 2.997539,
-      "dividendYieldPct": 3.07,
+      "dividendYieldPct": 3.03,
       "payoutRatioPct": 48.32,
       "debtToEquity": 90.759,
       "earningsGrowthPct": 7.5,
@@ -117,7 +116,6 @@
       "fiftyTwoWeekHigh": 4990.4,
       "exDividendDate": "2026-12-11T00:00:00.000Z",
       "sparkline": [
-        4699.9,
         4699.9,
         4699.9,
         4699.9,
@@ -179,7 +177,7 @@
         4780,
         4780,
         4780,
-        4972
+        4850
       ],
       "scoreDividendo": 6.3,
       "scoreCrecimiento": 6.1,
@@ -195,7 +193,7 @@
       "price": 61694,
       "currency": "CLP",
       "change": 1.137705,
-      "dividendYieldPct": 2.35,
+      "dividendYieldPct": 2.4,
       "payoutRatioPct": 29.77,
       "debtToEquity": null,
       "earningsGrowthPct": -2.7,
@@ -205,7 +203,6 @@
       "fiftyTwoWeekHigh": 68446,
       "exDividendDate": "2026-04-02T00:00:00.000Z",
       "sparkline": [
-        62502,
         62502,
         62502,
         62502,
@@ -267,7 +264,7 @@
         63778,
         63778,
         63778,
-        61694
+        62501
       ],
       "scoreDividendo": 4.1,
       "scoreCrecimiento": 4.6,
@@ -283,7 +280,7 @@
       "price": 79.22,
       "currency": "CLP",
       "change": 0.025257919,
-      "dividendYieldPct": 4.04,
+      "dividendYieldPct": 4.14,
       "payoutRatioPct": 56.56,
       "debtToEquity": null,
       "earningsGrowthPct": -3.8,
@@ -293,7 +290,6 @@
       "fiftyTwoWeekHigh": 84.4,
       "exDividendDate": "2026-04-30T00:00:00.000Z",
       "sparkline": [
-        83.69,
         83.12,
         82.58,
         81.85,
@@ -355,7 +351,7 @@
         83,
         83,
         83,
-        79.22
+        80.92
       ],
       "scoreDividendo": 6.1,
       "scoreCrecimiento": 5.2,
@@ -381,7 +377,6 @@
       "fiftyTwoWeekHigh": 8680,
       "exDividendDate": "2023-04-20T00:00:00.000Z",
       "sparkline": [
-        6313.3,
         6313.3,
         6313.3,
         6313.3,
@@ -443,7 +438,7 @@
         3769.6,
         3769.6,
         3769.6,
-        3508.2
+        3688
       ],
       "scoreDividendo": 2.5,
       "scoreCrecimiento": 2.7,
@@ -459,7 +454,7 @@
       "price": 5100,
       "currency": "CLP",
       "change": 1.3916501,
-      "dividendYieldPct": 1.53,
+      "dividendYieldPct": 1.52,
       "payoutRatioPct": 33.63,
       "debtToEquity": 80.995,
       "earningsGrowthPct": 5,
@@ -469,7 +464,6 @@
       "fiftyTwoWeekHigh": 6598.3,
       "exDividendDate": "2026-11-20T00:00:00.000Z",
       "sparkline": [
-        5218,
         5218,
         5218,
         5218,
@@ -531,7 +525,7 @@
         5099,
         5099,
         5099,
-        5100
+        5129.8
       ],
       "scoreDividendo": 5.8,
       "scoreCrecimiento": 4.8,
@@ -547,7 +541,7 @@
       "price": 2185,
       "currency": "CLP",
       "change": 1.5334573,
-      "dividendYieldPct": 3.74,
+      "dividendYieldPct": 3.7,
       "payoutRatioPct": 33.63,
       "debtToEquity": 28.576,
       "earningsGrowthPct": 26.4,
@@ -557,7 +551,6 @@
       "fiftyTwoWeekHigh": 2799.9,
       "exDividendDate": "2026-11-13T00:00:00.000Z",
       "sparkline": [
-        2210,
         2210,
         2210,
         2210,
@@ -619,7 +612,7 @@
         2140,
         2140,
         2140,
-        2185
+        2160
       ],
       "scoreDividendo": 7.2,
       "scoreCrecimiento": 6,
@@ -635,7 +628,7 @@
       "price": 1744,
       "currency": "CLP",
       "change": 2.131648,
-      "dividendYieldPct": 1.45,
+      "dividendYieldPct": 1.43,
       "payoutRatioPct": 35.46,
       "debtToEquity": 96.279,
       "earningsGrowthPct": null,
@@ -645,7 +638,6 @@
       "fiftyTwoWeekHigh": 3238,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        1995,
         1995,
         1995,
         1995,
@@ -707,7 +699,7 @@
         1729,
         1729,
         1729,
-        1744
+        1748.6
       ],
       "scoreDividendo": 5.7,
       "scoreCrecimiento": 4.2,
@@ -723,7 +715,7 @@
       "price": 191.45,
       "currency": "CLP",
       "change": -0.020893281,
-      "dividendYieldPct": 5.02,
+      "dividendYieldPct": 5.13,
       "payoutRatioPct": 83.8,
       "debtToEquity": null,
       "earningsGrowthPct": -2.1,
@@ -733,7 +725,6 @@
       "fiftyTwoWeekHigh": 200.7,
       "exDividendDate": "2026-03-20T00:00:00.000Z",
       "sparkline": [
-        198.45,
         197.02,
         197,
         196.48,
@@ -795,9 +786,9 @@
         198.96,
         198.96,
         198.96,
-        191.45
+        194.94
       ],
-      "scoreDividendo": 5,
+      "scoreDividendo": 5.1,
       "scoreCrecimiento": 5.2,
       "fundamentalsWarning": null,
       "error": null
@@ -821,7 +812,6 @@
       "fiftyTwoWeekHigh": 1501.1,
       "exDividendDate": "2026-05-07T00:00:00.000Z",
       "sparkline": [
-        1070,
         1070,
         1070,
         1070,
@@ -883,7 +873,7 @@
         947.01,
         947.01,
         947.01,
-        960
+        955
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 3.7,
@@ -909,7 +899,6 @@
       "fiftyTwoWeekHigh": 159.36,
       "exDividendDate": "2026-12-07T00:00:00.000Z",
       "sparkline": [
-        135.29,
         135.29,
         135.29,
         135.29,
@@ -971,7 +960,7 @@
         155.3,
         155.3,
         155.3,
-        158.9
+        155.34
       ],
       "scoreDividendo": 6.3,
       "scoreCrecimiento": 6.5,
@@ -997,7 +986,6 @@
       "fiftyTwoWeekHigh": 1059.9,
       "exDividendDate": "2026-12-23T00:00:00.000Z",
       "sparkline": [
-        852.33,
         852.33,
         852.33,
         852.33,
@@ -1059,7 +1047,7 @@
         888,
         888,
         888,
-        892.09
+        888
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.3,
@@ -1075,7 +1063,7 @@
       "price": 6751,
       "currency": "CLP",
       "change": 0.67554176,
-      "dividendYieldPct": 2.72,
+      "dividendYieldPct": 2.67,
       "payoutRatioPct": 28.77,
       "debtToEquity": 89.946,
       "earningsGrowthPct": 45.6,
@@ -1085,7 +1073,6 @@
       "fiftyTwoWeekHigh": 7949,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        6249.6,
         6249.6,
         6249.6,
         6249.6,
@@ -1147,9 +1134,9 @@
         6600,
         6600,
         6600,
-        6751
+        6710
       ],
-      "scoreDividendo": 4.8,
+      "scoreDividendo": 4.7,
       "scoreCrecimiento": 6.9,
       "fundamentalsWarning": null,
       "error": null
@@ -1163,7 +1150,7 @@
       "price": 2075,
       "currency": "CLP",
       "change": 0.28999516,
-      "dividendYieldPct": 2.79,
+      "dividendYieldPct": 2.78,
       "payoutRatioPct": 22.86,
       "debtToEquity": 132.216,
       "earningsGrowthPct": 258.6,
@@ -1173,7 +1160,6 @@
       "fiftyTwoWeekHigh": 2098.9,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        1807,
         1807,
         1807,
         1807,
@@ -1235,7 +1221,7 @@
         2032,
         2032,
         2032,
-        2075
+        2040
       ],
       "scoreDividendo": 4,
       "scoreCrecimiento": 6.8,
@@ -1251,7 +1237,7 @@
       "price": 82,
       "currency": "CLP",
       "change": -0.5095828,
-      "dividendYieldPct": 3.06,
+      "dividendYieldPct": 3.08,
       "payoutRatioPct": 23.6,
       "debtToEquity": 40.365,
       "earningsGrowthPct": 95.9,
@@ -1261,7 +1247,6 @@
       "fiftyTwoWeekHigh": 93.39,
       "exDividendDate": "2027-01-18T00:00:00.000Z",
       "sparkline": [
-        84.04,
         84.04,
         84.04,
         84.04,
@@ -1323,7 +1308,7 @@
         81.89,
         81.89,
         81.89,
-        82
+        81.4
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 7.1,
@@ -1339,7 +1324,7 @@
       "price": 86.5,
       "currency": "CLP",
       "change": 1.4067959,
-      "dividendYieldPct": 4.17,
+      "dividendYieldPct": 4.12,
       "payoutRatioPct": 46.01,
       "debtToEquity": 66.605,
       "earningsGrowthPct": 10.7,
@@ -1349,7 +1334,6 @@
       "fiftyTwoWeekHigh": 88.4,
       "exDividendDate": "2027-01-18T00:00:00.000Z",
       "sparkline": [
-        81.01,
         81.01,
         81.01,
         81.01,
@@ -1411,7 +1395,7 @@
         83.3,
         83.3,
         83.3,
-        86.5
+        84.4
       ],
       "scoreDividendo": 6.6,
       "scoreCrecimiento": 5,
@@ -1427,7 +1411,7 @@
       "price": 5870,
       "currency": "CLP",
       "change": 3.2541778,
-      "dividendYieldPct": 4.64,
+      "dividendYieldPct": 4.55,
       "payoutRatioPct": 37.55,
       "debtToEquity": 113.078,
       "earningsGrowthPct": 5.3,
@@ -1437,7 +1421,6 @@
       "fiftyTwoWeekHigh": 6300,
       "exDividendDate": "2027-01-28T00:00:00.000Z",
       "sparkline": [
-        3643,
         3643,
         3643,
         3643,
@@ -1499,7 +1482,7 @@
         5500,
         5500,
         5500,
-        5870
+        5600
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.7,
@@ -1515,7 +1498,7 @@
       "price": 6800,
       "currency": "CLP",
       "change": 1.1904762,
-      "dividendYieldPct": 1.43,
+      "dividendYieldPct": 1.45,
       "payoutRatioPct": 18.09,
       "debtToEquity": 54.067,
       "earningsGrowthPct": 18.5,
@@ -1525,7 +1508,6 @@
       "fiftyTwoWeekHigh": 6948.5,
       "exDividendDate": "2026-10-16T00:00:00.000Z",
       "sparkline": [
-        5835,
         5835,
         5835,
         5835,
@@ -1587,7 +1569,7 @@
         6869,
         6869,
         6869,
-        6800
+        6765
       ],
       "scoreDividendo": 4.3,
       "scoreCrecimiento": 6.1,
@@ -1603,7 +1585,7 @@
       "price": 915.1,
       "currency": "CLP",
       "change": 0.010926294,
-      "dividendYieldPct": 5.56,
+      "dividendYieldPct": 5.42,
       "payoutRatioPct": 69.09,
       "debtToEquity": 88.147,
       "earningsGrowthPct": 29.7,
@@ -1613,7 +1595,6 @@
       "fiftyTwoWeekHigh": 1150,
       "exDividendDate": "2026-12-11T00:00:00.000Z",
       "sparkline": [
-        921.89,
         921.89,
         921.89,
         921.89,
@@ -1675,7 +1656,7 @@
         895,
         895,
         895,
-        915.1
+        917.54
       ],
       "scoreDividendo": 7.1,
       "scoreCrecimiento": 5.6,
@@ -1691,7 +1672,7 @@
       "price": 25300,
       "currency": "CLP",
       "change": 1.4841557,
-      "dividendYieldPct": 3.46,
+      "dividendYieldPct": 3.43,
       "payoutRatioPct": 34.25,
       "debtToEquity": 258.083,
       "earningsGrowthPct": 2.9,
@@ -1701,7 +1682,6 @@
       "fiftyTwoWeekHigh": 26000,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        21450,
         21450,
         21450,
         21450,
@@ -1763,9 +1743,9 @@
         24774,
         24774,
         24774,
-        25300
+        24986
       ],
-      "scoreDividendo": 5.2,
+      "scoreDividendo": 5.1,
       "scoreCrecimiento": 6.6,
       "fundamentalsWarning": null,
       "error": null
@@ -1779,7 +1759,7 @@
       "price": 23264,
       "currency": "CLP",
       "change": 1.6117057,
-      "dividendYieldPct": 5,
+      "dividendYieldPct": 5.09,
       "payoutRatioPct": 101.56,
       "debtToEquity": null,
       "earningsGrowthPct": null,
@@ -1789,7 +1769,6 @@
       "fiftyTwoWeekHigh": 25887,
       "exDividendDate": "2026-04-15T00:00:00.000Z",
       "sparkline": [
-        20678,
         20678,
         20678,
         20678,
@@ -1851,7 +1830,7 @@
         23750,
         23750,
         23750,
-        23264
+        23318
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 4.5,
@@ -1867,7 +1846,7 @@
       "price": 25.44,
       "currency": "CLP",
       "change": 1.3545822,
-      "dividendYieldPct": 2.66,
+      "dividendYieldPct": 2.7,
       "payoutRatioPct": 26.91,
       "debtToEquity": 418.231,
       "earningsGrowthPct": 17.8,
@@ -1877,7 +1856,6 @@
       "fiftyTwoWeekHigh": 30,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        24.69,
         24.69,
         24.69,
         24.69,
@@ -1939,7 +1917,7 @@
         26,
         26,
         26,
-        25.44
+        25.63
       ],
       "scoreDividendo": 3.5,
       "scoreCrecimiento": 7.8,
@@ -1955,7 +1933,7 @@
       "price": 3654,
       "currency": "CLP",
       "change": 1.5592457,
-      "dividendYieldPct": 1.99,
+      "dividendYieldPct": 1.96,
       "payoutRatioPct": 12,
       "debtToEquity": 35.811,
       "earningsGrowthPct": 24.3,
@@ -1965,7 +1943,6 @@
       "fiftyTwoWeekHigh": 4700,
       "exDividendDate": "2026-09-10T00:00:00.000Z",
       "sparkline": [
-        3950,
         3950,
         3950,
         3950,
@@ -2027,7 +2004,7 @@
         3510,
         3510,
         3510,
-        3654
+        3572.8
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 7.2,
@@ -2043,7 +2020,7 @@
       "price": 3894.9,
       "currency": "CLP",
       "change": 3.0942273,
-      "dividendYieldPct": 0.61,
+      "dividendYieldPct": 0.63,
       "payoutRatioPct": 13.32,
       "debtToEquity": 76.701,
       "earningsGrowthPct": 20.2,
@@ -2053,7 +2030,6 @@
       "fiftyTwoWeekHigh": 4596.3,
       "exDividendDate": "2026-04-24T00:00:00.000Z",
       "sparkline": [
-        4039.9,
         4039.9,
         4039.9,
         4039.9,
@@ -2115,7 +2091,7 @@
         3805,
         3805,
         3805,
-        3894.9
+        3700.1
       ],
       "scoreDividendo": 4.1,
       "scoreCrecimiento": 5.8,
@@ -2141,7 +2117,6 @@
       "fiftyTwoWeekHigh": 472.99,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        382.96,
         382.96,
         382.96,
         382.96,
@@ -2203,7 +2178,7 @@
         433,
         433,
         433,
-        435
+        434
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 6.5,
@@ -2229,7 +2204,6 @@
       "fiftyTwoWeekHigh": 1499.9,
       "exDividendDate": "2026-04-20T00:00:00.000Z",
       "sparkline": [
-        1249,
         1249,
         1249,
         1249,
@@ -2291,7 +2265,7 @@
         1170,
         1170,
         1170,
-        1160.9
+        1170
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 4.1,
@@ -2317,7 +2291,6 @@
       "fiftyTwoWeekHigh": 166.5,
       "exDividendDate": "2026-08-28T00:00:00.000Z",
       "sparkline": [
-        127.9,
         127.9,
         127.9,
         127.9,
@@ -2379,7 +2352,7 @@
         100,
         100,
         100,
-        101
+        100
       ],
       "scoreDividendo": 3.2,
       "scoreCrecimiento": 3.7,
@@ -2405,7 +2378,6 @@
       "fiftyTwoWeekHigh": 374,
       "exDividendDate": "2026-04-20T00:00:00.000Z",
       "sparkline": [
-        301.81,
         301.81,
         301.81,
         301.81,
@@ -2467,7 +2439,7 @@
         260,
         260,
         260,
-        258
+        260
       ],
       "scoreDividendo": 4.4,
       "scoreCrecimiento": 4.3,
@@ -2483,7 +2455,7 @@
       "price": 49760,
       "currency": "CLP",
       "change": 0.14087342,
-      "dividendYieldPct": 4.6,
+      "dividendYieldPct": 4.58,
       "payoutRatioPct": 40.21,
       "debtToEquity": 61.95,
       "earningsGrowthPct": 205,
@@ -2493,7 +2465,6 @@
       "fiftyTwoWeekHigh": 86900,
       "exDividendDate": "2026-09-07T00:00:00.000Z",
       "sparkline": [
-        65450,
         65450,
         65450,
         65450,
@@ -2555,7 +2526,7 @@
         49280,
         49280,
         49280,
-        49760
+        49486
       ],
       "scoreDividendo": 6.8,
       "scoreCrecimiento": 9.3,
@@ -2571,7 +2542,7 @@
       "price": 49.31,
       "currency": "CLP",
       "change": -0.3838356,
-      "dividendYieldPct": 8.7,
+      "dividendYieldPct": 8.5,
       "payoutRatioPct": 116.33,
       "debtToEquity": 0.013,
       "earningsGrowthPct": 533.3,
@@ -2581,7 +2552,6 @@
       "fiftyTwoWeekHigh": 54.8,
       "exDividendDate": "2026-06-01T00:00:00.000Z",
       "sparkline": [
-        46.51,
         46.51,
         46.51,
         46.51,
@@ -2643,9 +2613,9 @@
         47.35,
         47.35,
         47.35,
-        49.31
+        48.5
       ],
-      "scoreDividendo": 6.1,
+      "scoreDividendo": 6,
       "scoreCrecimiento": 5.7,
       "fundamentalsWarning": null,
       "error": null
@@ -2659,7 +2629,7 @@
       "price": 4660,
       "currency": "CLP",
       "change": 0,
-      "dividendYieldPct": 2.66,
+      "dividendYieldPct": 2.64,
       "payoutRatioPct": 28.83,
       "debtToEquity": 105.712,
       "earningsGrowthPct": 0,
@@ -2669,7 +2639,6 @@
       "fiftyTwoWeekHigh": 4900,
       "exDividendDate": "2026-05-11T00:00:00.000Z",
       "sparkline": [
-        4279,
         4279,
         4279,
         4279,
@@ -2731,7 +2700,7 @@
         4611,
         4611,
         4611,
-        4660
+        4650
       ],
       "scoreDividendo": 4,
       "scoreCrecimiento": 5,
@@ -2757,7 +2726,6 @@
       "fiftyTwoWeekHigh": 5588.4,
       "exDividendDate": null,
       "sparkline": [
-        5035.4,
         5035.4,
         5035.4,
         5035.4,
@@ -2819,7 +2787,7 @@
         4939.2,
         4984.3,
         4984.3,
-        4978.4
+        4998
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -2906,8 +2874,7 @@
         2183.56,
         2183.56,
         2183.56,
-        2183.56,
-        2120.62
+        2183.56
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -2959,7 +2926,6 @@
       "fiftyTwoWeekHigh": 1300,
       "exDividendDate": null,
       "sparkline": [
-        1272.9,
         1272.5,
         1273.1,
         1273.5,
@@ -3037,7 +3003,7 @@
       "price": 1760,
       "currency": "CLP",
       "change": 1.8341694,
-      "dividendYieldPct": 5.58,
+      "dividendYieldPct": 5.51,
       "payoutRatioPct": 17.99,
       "debtToEquity": 57.124,
       "earningsGrowthPct": 166.3,
@@ -3047,7 +3013,6 @@
       "fiftyTwoWeekHigh": 2050,
       "exDividendDate": "2026-11-16T00:00:00.000Z",
       "sparkline": [
-        1570,
         1570,
         1570,
         1570,
@@ -3109,7 +3074,7 @@
         1686.8,
         1686.8,
         1686.8,
-        1760
+        1707.3
       ],
       "scoreDividendo": 5.7,
       "scoreCrecimiento": 7.3,
@@ -3125,7 +3090,7 @@
       "price": 590.4,
       "currency": "CLP",
       "change": 0.85067844,
-      "dividendYieldPct": 7.34,
+      "dividendYieldPct": 7.18,
       "payoutRatioPct": 63.19,
       "debtToEquity": 23.811,
       "earningsGrowthPct": -37.7,
@@ -3135,7 +3100,6 @@
       "fiftyTwoWeekHigh": 602,
       "exDividendDate": "2027-01-11T00:00:00.000Z",
       "sparkline": [
-        552.38,
         552.38,
         552.38,
         552.38,
@@ -3197,7 +3161,7 @@
         560.07,
         560.07,
         560.07,
-        590.4
+        572.88
       ],
       "scoreDividendo": 8.4,
       "scoreCrecimiento": 3.6,
@@ -3223,7 +3187,6 @@
       "fiftyTwoWeekHigh": 27090,
       "exDividendDate": null,
       "sparkline": [
-        22600,
         22100,
         22015,
         21572,
@@ -3301,7 +3264,7 @@
       "price": 1288.1,
       "currency": "CLP",
       "change": -0.0388018,
-      "dividendYieldPct": 6.26,
+      "dividendYieldPct": 6.21,
       "payoutRatioPct": 11.84,
       "debtToEquity": 25.188,
       "earningsGrowthPct": -68.5,
@@ -3311,7 +3274,6 @@
       "fiftyTwoWeekHigh": 1600,
       "exDividendDate": "2026-10-16T00:00:00.000Z",
       "sparkline": [
-        1267,
         1267,
         1267,
         1267,
@@ -3373,7 +3335,7 @@
         1277.1,
         1277.1,
         1277.1,
-        1288.1
+        1288.2
       ],
       "scoreDividendo": 6.7,
       "scoreCrecimiento": 3,
@@ -3399,7 +3361,6 @@
       "fiftyTwoWeekHigh": 450,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        375.23,
         375.23,
         375.23,
         375.23,
@@ -3461,7 +3422,7 @@
         434.27,
         434.27,
         434.27,
-        440
+        435
       ],
       "scoreDividendo": 3.1,
       "scoreCrecimiento": 4.6,
@@ -3487,7 +3448,6 @@
       "fiftyTwoWeekHigh": 10235,
       "exDividendDate": "2026-12-16T00:00:00.000Z",
       "sparkline": [
-        8555.1,
         8555.1,
         8555.1,
         8555.1,
@@ -3549,7 +3509,7 @@
         10000,
         10000,
         10000,
-        10010
+        10000
       ],
       "scoreDividendo": 6.8,
       "scoreCrecimiento": 6.8,
