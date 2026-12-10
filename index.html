@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nemo — Bitácora de dividendos</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0A0D12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nemo">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D12; --surface:#12161D; --surface-2:#181D26; --surface-hover:#1D2330;
+    --border:rgba(255,255,255,0.07); --border-strong:rgba(255,255,255,0.14);
+    --text:#F3F4F6; --text-dim:#9198A8; --text-faint:#5B6270;
+    --brand-1:#E8935B; --brand-2:#D65F82; --gold:#E8B84B;
+    --positive:#3ED9A6; --negative:#F16565; --blue-1:#5B7FFF; --blue-2:#8B6CFF;
+    --radius-lg:18px; --radius-md:12px;
+    --shadow-card:0 1px 2px rgba(0,0,0,0.5), 0 12px 32px -12px rgba(0,0,0,0.65);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(232,147,91,0.08), transparent 60%),
+      radial-gradient(900px 500px at 92% 10%, rgba(91,127,255,0.07), transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;
+    min-height:100vh; padding-bottom:80px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .grad-text{background:linear-gradient(120deg,var(--brand-1),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  header.topbar{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:16px 40px;background:rgba(10,13,18,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand-1),var(--brand-2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px -2px rgba(214,95,130,0.5);}
+  .brand-icon svg{width:17px;height:17px;}
+  .brand-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-0.2px;}
+  .brand-tag{font-size:11px;color:var(--text-faint);margin-left:11px;padding-left:11px;border-left:1px solid var(--border-strong);}
+  .topbar-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .status-chip{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:20px;}
+  .status-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--positive);box-shadow:0 0 8px var(--positive);}
+  .segmented{display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px;}
+  .segmented button{font-family:'Inter',sans-serif;font-weight:500;font-size:12.5px;padding:7px 15px;border:none;border-radius:7px;cursor:pointer;background:transparent;color:var(--text-dim);}
+  .segmented button.active{background:linear-gradient(135deg,var(--brand-1),var(--brand-2));color:#1a1210;font-weight:600;}
+
+  main{max-width:1240px;margin:0 auto;padding:36px 40px;}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px;}
+  .kpi-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 22px 20px 22px;box-shadow:var(--shadow-card);}
+  .kpi-card::after{content:'';position:absolute;top:-40%;right:-30%;width:140px;height:140px;border-radius:50%;filter:blur(30px);opacity:0.16;}
+  .kpi-card.c1::after{background:var(--brand-1);}
+  .kpi-card.c3::after{background:var(--positive);} .kpi-card.c4::after{background:var(--blue-1);}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .kpi-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--border);flex-shrink:0;}
+  .kpi-icon svg{width:15px;height:15px;stroke:var(--text-dim);}
+  .kpi-label{font-size:11.5px;color:var(--text-dim);font-weight:500;}
+  .kpi-value{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:-0.5px;}
+  .kpi-foot{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;color:var(--text-faint);}
+
+  .card-shell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:26px;}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:600;}
+  .section-note{font-size:11.5px;color:var(--text-faint);}
+  .content-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start;margin-bottom:20px;}
+
+  table.stocks{width:100%;border-collapse:collapse;}
+  table.stocks thead th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-faint);padding:0 10px 12px 10px;border-bottom:1px solid var(--border);}
+  table.stocks tbody tr{border-bottom:1px solid var(--border);}
+  table.stocks tbody tr:last-child{border-bottom:none;}
+  table.stocks tbody tr:hover{background:var(--surface-2);}
+  table.stocks td{padding:13px 10px;font-size:13px;vertical-align:middle;}
+  .avatar{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;color:#fff;}
+  .avatar.bank{background:linear-gradient(135deg,var(--blue-1),var(--blue-2));}
+  .avatar.mining{background:linear-gradient(135deg,var(--brand-1),var(--brand-2));}
+  .avatar.util{background:linear-gradient(135deg,var(--positive),#1E8F82);}
+  .avatar.fund{background:linear-gradient(135deg,#8B93A1,#5B6270);}
+  .avatar.hold{background:linear-gradient(135deg,var(--negative),var(--brand-1));}
+  .name-cell{display:flex;align-items:center;gap:11px;}
+  .ticker-name{font-weight:600;font-size:13px;}
+  .ticker-full{font-size:11px;color:var(--text-faint);margin-top:1px;}
+  .ia-verdict{font-size:10.5px;color:var(--gold);margin-top:3px;font-style:italic;max-width:260px;}
+  .num{font-family:'IBM Plex Mono',monospace;text-align:right;font-size:12.5px;}
+  .yield-pos{color:var(--positive);font-weight:600;}
+  .change-up{color:var(--positive);} .change-down{color:var(--negative);}
+  .badge-etf{font-size:9px;font-weight:600;letter-spacing:0.3px;background:var(--surface-2);color:var(--text-faint);padding:2px 6px;border-radius:5px;margin-left:7px;vertical-align:1px;}
+  .score-bar-wrap{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
+  .score-track{width:52px;height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden;}
+  .score-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand-1),var(--gold));}
+  .score-num{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);width:26px;text-align:right;}
+  .semaforo{display:inline-block;width:7px;height:7px;border-radius:50%;}
+  .semaforo.g{background:var(--positive);box-shadow:0 0 7px var(--positive);}
+  .semaforo.a{background:var(--gold);box-shadow:0 0 7px var(--gold);}
+  .semaforo.r{background:var(--negative);box-shadow:0 0 7px var(--negative);}
+  .semaforo.n{background:var(--text-faint);}
+
+  .spark{display:block;}
+  .spark-cell{width:70px;}
+  .spark-empty{font-size:11px;color:var(--text-faint);}
+
+  .table-note{padding:14px 4px 2px 4px;font-size:11.5px;color:var(--text-faint);border-top:1px solid var(--border);margin-top:6px;}
+
+  .search-wrap{position:relative;margin-bottom:16px;}
+  .search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--text-faint);pointer-events:none;}
+  .search-wrap input{
+    width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+    padding:11px 14px 11px 38px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;
+  }
+  .search-wrap input::placeholder{color:var(--text-faint);}
+  .search-wrap input:focus{outline:none;border-color:var(--border-strong);}
+
+  .pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 4px 0 4px;font-size:12px;color:var(--text-dim);}
+  .pagination .pg-info{color:var(--text-faint);}
+  .pagination .pg-btns{display:flex;gap:6px;}
+  .pagination button{
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:500;
+    padding:7px 13px;border-radius:8px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--text);cursor:pointer;
+  }
+  .pagination button:disabled{opacity:0.4;cursor:not-allowed;}
+  .pagination button:not(:disabled):hover{background:var(--surface-hover);}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+  .chip{
+    font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;
+    padding:6px 12px;border-radius:20px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--text-dim);cursor:pointer;white-space:nowrap;
+  }
+  .chip:hover{background:var(--surface-hover);}
+  .chip.active{background:linear-gradient(135deg,var(--brand-1),var(--brand-2));color:#1a1210;border-color:transparent;font-weight:600;}
+
+  table.stocks thead th.sortable{cursor:pointer;user-select:none;}
+  table.stocks thead th.sortable:hover{color:var(--text-dim);}
+  .sort-arrow{display:inline-block;width:8px;margin-left:2px;font-size:9px;}
+  th.sort-active .sort-arrow{color:var(--brand-1);}
+
+  .star-btn{background:none;border:none;cursor:pointer;padding:0;margin-right:2px;color:var(--text-faint);display:inline-flex;vertical-align:middle;}
+  .star-btn svg{width:14px;height:14px;}
+  .star-btn.active{color:var(--gold);}
+  .star-btn.active svg{fill:var(--gold);}
+
+  .expand-btn{background:none;border:none;cursor:pointer;color:var(--text-faint);padding:2px;display:inline-flex;vertical-align:middle;margin-right:4px;}
+  .expand-btn svg{width:12px;height:12px;transition:transform 0.15s ease;}
+  .expand-btn.open svg{transform:rotate(90deg);}
+  .detail-row td{background:var(--surface-2);padding:14px 20px;}
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px 18px;}
+  .detail-item .l{font-size:9.5px;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-faint);margin-bottom:2px;}
+  .detail-item .v{font-family:'IBM Plex Mono',monospace;font-size:12px;}
+
+  .backup-actions{display:flex;gap:8px;}
+  .backup-actions .btn{padding:8px 13px;font-size:11.5px;}
+
+  .bench-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
+  .bench-row:last-child{border-bottom:none;}
+  .bench-label{font-size:12.5px;color:var(--text-dim);}
+  .bench-value{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;}
+  .bench-value.up{color:var(--positive);} .bench-value.down{color:var(--negative);}
+  .bench-note{font-size:10.5px;color:var(--text-faint);margin-top:10px;line-height:1.5;}
+
+  .side-stack{display:flex;flex-direction:column;gap:20px;}
+  .cal-list{display:flex;flex-direction:column;gap:2px;}
+  .cal-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);}
+  .cal-row:last-child{border-bottom:none;}
+  .cal-date{width:42px;text-align:center;flex-shrink:0;background:var(--surface-2);border-radius:8px;padding:5px 0;}
+  .cal-date .d{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;line-height:1;}
+  .cal-date .m{font-size:8.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.3px;}
+  .cal-info{flex:1;min-width:0;}
+  .cal-ticker{font-weight:600;font-size:12.5px;}
+  .cal-company{font-size:10.5px;color:var(--text-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cal-days{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+  .empty-note{font-size:12px;color:var(--text-faint);padding:8px 4px;}
+
+  .placeholder-card{border:1px dashed var(--border-strong);border-radius:var(--radius-md);padding:16px;font-size:12px;color:var(--text-faint);line-height:1.6;}
+
+  /* --- Cartera personal --- */
+  .held-row td:first-child{box-shadow:inset 3px 0 0 var(--brand-1);}
+  .held-tag{font-size:9px;font-weight:600;letter-spacing:0.3px;color:var(--brand-1);background:rgba(232,147,91,0.12);padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:1px;}
+  .holding-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--border);}
+  .holding-row:last-child{border-bottom:none;}
+  .holding-main{flex:1;min-width:0;}
+  .holding-ticker{font-weight:600;font-size:12.5px;}
+  .holding-sub{font-size:10.5px;color:var(--text-faint);}
+  .holding-value{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .holding-gain{font-size:10px;}
+  .holding-gain.up{color:var(--positive);} .holding-gain.down{color:var(--negative);}
+  .holding-actions{display:flex;gap:4px;}
+  .btn-icon-sm{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .btn-icon-sm:hover{background:var(--surface-hover);color:var(--text);}
+  .btn-icon-sm svg{width:12px;height:12px;}
+
+  .inline-form{display:none;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+  .inline-form.open{display:flex;}
+  .inline-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .inline-form input,.inline-form select{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;
+    font-size:12.5px;color:var(--text);font-family:'Inter',sans-serif;width:100%;
+  }
+  .inline-form input::placeholder{color:var(--text-faint);}
+  .inline-form-actions{display:flex;gap:8px;margin-top:2px;}
+  .btn-sm{font-size:12px;padding:9px 14px;}
+  .link-btn{background:none;border:none;color:var(--text-dim);font-size:12px;cursor:pointer;padding:6px 4px;text-align:left;}
+  .link-btn:hover{color:var(--text);}
+  .form-error{font-size:11px;color:var(--negative);}
+
+  .allocation-legend{display:flex;flex-direction:column;gap:7px;margin-top:14px;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:11.5px;}
+  .legend-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0;}
+  .legend-item .pct{margin-left:auto;font-family:'IBM Plex Mono',monospace;color:var(--text-dim);font-size:11px;}
+
+  /* --- Gráfico de torta de la cartera --- */
+  .pie-wrap{position:relative;display:flex;justify-content:center;padding:4px 0 2px 0;}
+  #pieSvgHost{width:100%;max-width:250px;}
+  .pie-svg{display:block;width:100%;height:auto;overflow:visible;}
+  .pie-slice{stroke:var(--surface);stroke-width:1.5;cursor:pointer;transition:opacity .12s ease,transform .12s ease;transform-origin:100px 100px;}
+  .pie-svg.has-selected .pie-slice{opacity:.45;}
+  .pie-svg.has-selected .pie-slice.selected{opacity:1;transform:scale(1.035);}
+  .pie-tooltip{position:absolute;display:none;pointer-events:none;z-index:5;white-space:nowrap;background:#0A0D12;border:1px solid var(--border-strong);border-radius:8px;padding:7px 11px;font-size:12.5px;box-shadow:0 8px 24px -6px rgba(0,0,0,0.7);}
+  .pie-tooltip strong{font-family:'Space Grotesk',sans-serif;font-weight:700;}
+  .pie-foot{font-size:10.5px;color:var(--text-faint);margin-top:10px;line-height:1.5;text-align:center;}
+
+  .pai-block{margin-bottom:12px;font-size:12px;line-height:1.6;}
+  .pai-block h4{font-size:10.5px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-faint);margin:0 0 5px 0;font-weight:600;}
+  .pai-block p{margin:0;color:var(--text);}
+  .pai-block ul{margin:4px 0 0 0;padding-left:16px;}
+  .pai-block li{margin-bottom:3px;}
+  .pai-timestamp{font-size:10.5px;color:var(--text-faint);margin-bottom:10px;}
+
+  .ai-dock{margin-top:22px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(120deg,rgba(232,147,91,0.5),rgba(91,127,255,0.4)) border-box;border:1px solid transparent;border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:22px 26px;}
+  .ai-dock-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .ai-dock-title{display:flex;align-items:center;gap:10px;}
+  .ai-dock-title .icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand-1),var(--blue-2));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ai-dock-title .icon svg{width:14px;height:14px;stroke:#fff;}
+  .ai-dock-title h3{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin:0;}
+  .ai-dock-sub{font-size:11px;color:var(--text-faint);}
+  .free-pill{font-size:10px;font-weight:700;letter-spacing:0.3px;color:var(--positive);background:rgba(62,217,166,0.12);padding:4px 9px;border-radius:20px;white-space:nowrap;}
+  .ai-textarea{width:100%;min-height:90px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:13px 16px;font-size:12px;color:var(--text);font-family:'IBM Plex Mono',monospace;resize:vertical;margin-bottom:12px;}
+  .ai-textarea::placeholder{color:var(--text-faint);font-family:'Inter',sans-serif;}
+  .ai-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 20px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;}
+  .btn.primary{background:linear-gradient(135deg,var(--brand-1),var(--brand-2));color:#1a1210;border:none;box-shadow:0 6px 18px -4px rgba(214,95,130,0.45);}
+  .btn svg{width:14px;height:14px;}
+  .ai-status{font-size:11.5px;margin-top:10px;}
+  .ai-status.ok{color:var(--positive);} .ai-status.err{color:var(--negative);}
+
+  footer.app-note{max-width:1240px;margin:44px auto 0 auto;padding:22px 40px 0 40px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-faint);text-align:center;}
+
+  @media (max-width:900px){
+    main{padding:24px 18px;}
+    header.topbar{padding:14px 18px;}
+    .kpi-row{grid-template-columns:repeat(2,1fr);}
+    .kpi-row .kpi-card:last-child{grid-column:1/-1;}
+    .content-grid{grid-template-columns:1fr;}
+    table.stocks .col-spark{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+    <span class="brand-name">Nemo</span>
+    <span class="brand-tag">Bitácora de dividendos · Bolsa de Santiago</span>
+  </div>
+  <div class="topbar-right">
+    <div class="segmented" id="segmented">
+      <button data-mode="dividendos" class="active">Dividendos</button>
+      <button data-mode="crecimiento">Crecimiento</button>
+      <button data-mode="mixta">Mixta</button>
+    </div>
+    <div class="backup-actions">
+      <button class="btn" id="btnExportData" type="button" title="Descarga un respaldo de tu cartera, dividendos y análisis IA">⭳ Exportar</button>
+      <button class="btn" id="btnImportData" type="button" title="Restaura un respaldo previamente exportado">⭱ Importar</button>
+      <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+    </div>
+    <div class="status-chip"><span class="dot"></span> <span id="lastUpdated">Cargando…</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi-card c1">
+      <div class="kpi-top"><div class="kpi-label">Datos disponibles</div><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div></div>
+      <div class="kpi-value" id="kpiDatos">—</div>
+      <div class="kpi-foot" id="kpiDatosFoot">instrumentos con datos hoy</div>
+    </div>
+    <div class="kpi-card c3">
+      <div class="kpi-top"><div class="kpi-label">Mejor score hoy</div><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></div></div>
+      <div class="kpi-value" style="color:var(--positive)" id="kpiMejor">—</div>
+      <div class="kpi-foot" id="kpiMejorFoot">&nbsp;</div>
+    </div>
+    <div class="kpi-card c4">
+      <div class="kpi-top"><div class="kpi-label">Próximo dividendo</div><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div></div>
+      <div class="kpi-value" id="kpiProximo">—</div>
+      <div class="kpi-foot" id="kpiProximoFoot">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="card-shell">
+      <div class="section-head">
+        <div class="section-title">Universo de seguimiento</div>
+        <div class="section-note" id="universeNote">35 instrumentos · IPSA + adicionales</div>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por ticker o nombre (ej: banco, CHILE, minería)…">
+      </div>
+      <div class="chip-row" id="sectorChips"></div>
+      <table class="stocks">
+        <thead><tr>
+          <th class="sortable" data-col="nemo">Nemo<span class="sort-arrow"></span></th>
+          <th class="col-spark">Tendencia (3m)</th>
+          <th class="sortable" data-col="price" style="text-align:right">Precio<span class="sort-arrow"></span></th>
+          <th class="sortable" data-col="change" style="text-align:right">Var. día<span class="sort-arrow"></span></th>
+          <th class="sortable" data-col="yield" style="text-align:right">Yield<span class="sort-arrow"></span></th>
+          <th class="sortable" data-col="score" style="text-align:right">Score<span class="sort-arrow"></span></th>
+        </tr></thead>
+        <tbody id="stocksBody"><tr><td colspan="6" style="text-align:center;color:var(--text-faint);padding:24px;">Cargando datos…</td></tr></tbody>
+      </table>
+      <div class="pagination" id="pagination"></div>
+      <div class="table-note" id="tableNote"></div>
+    </div>
+
+    <div class="side-stack">
+      <div class="card-shell" id="benchmarkCard" style="display:none;">
+        <div class="section-head" style="margin-bottom:14px;"><div class="section-title" style="font-size:14.5px;">Cartera vs. IPSA (3 meses)</div></div>
+        <div id="benchmarkResult"></div>
+      </div>
+      <div class="card-shell">
+        <div class="section-head" style="margin-bottom:16px;"><div class="section-title" style="font-size:14.5px;">Próximos dividendos</div></div>
+        <div class="cal-list" id="calList"><div class="empty-note">Cargando…</div></div>
+      </div>
+      <div class="card-shell">
+        <div class="section-head" style="margin-bottom:14px;">
+          <div class="section-title" style="font-size:14.5px;">Tu cartera</div>
+          <div class="section-note" id="portfolioNote"></div>
+        </div>
+        <div id="portfolioEmpty" class="placeholder-card" style="display:none;">
+          Todavía no tienes posiciones agregadas. Cuando agregues la primera, los KPIs de arriba pasan a mostrar tus números reales (valor, ganancia, yield on cost).
+        </div>
+        <div id="portfolioList"></div>
+        <div id="allocationLegend" class="allocation-legend"></div>
+        <button class="link-btn" id="btnShowHoldingForm">+ Agregar posición</button>
+        <div class="inline-form" id="holdingForm">
+          <input type="hidden" id="holdingId">
+          <div class="inline-form-row">
+            <input list="tickerList" id="holdingTicker" placeholder="Ticker (ej: CHILE)">
+            <input type="number" id="holdingShares" placeholder="Cantidad de acciones" min="0" step="any">
+          </div>
+          <div class="inline-form-row">
+            <input type="number" id="holdingCost" placeholder="Precio promedio de compra (CLP)" min="0" step="any">
+            <input type="date" id="holdingDate">
+          </div>
+          <div class="form-error" id="holdingFormError"></div>
+          <div class="inline-form-actions">
+            <button class="btn btn-sm primary" id="btnSaveHolding" type="button">Guardar</button>
+            <button class="btn btn-sm" id="btnCancelHolding" type="button">Cancelar</button>
+          </div>
+        </div>
+        <datalist id="tickerList"></datalist>
+      </div>
+
+      <div class="card-shell" id="pieCard">
+        <div class="section-head" style="margin-bottom:14px;">
+          <div class="section-title" style="font-size:14.5px;">Distribución de tu cartera</div>
+          <div class="section-note" id="pieNote"></div>
+        </div>
+        <div id="pieEmpty" class="placeholder-card" style="display:none;"></div>
+        <div class="pie-wrap" id="pieWrap">
+          <div id="pieSvgHost"></div>
+          <div class="pie-tooltip" id="pieTooltip" role="status"></div>
+        </div>
+        <div class="pie-foot" id="pieFootnote"></div>
+      </div>
+
+      <div class="card-shell" id="portfolioAICard" style="display:none;">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div class="section-title" style="font-size:14.5px;">Análisis IA de tu cartera</div>
+          <span class="free-pill">GRATIS</span>
+        </div>
+        <div class="ai-dock-sub" id="portfolioAISub" style="margin-bottom:12px;">Analiza concentración, riesgos y sugerencias de toda tu cartera en conjunto.</div>
+        <div id="portfolioAIResult"></div>
+        <textarea class="ai-textarea" id="portfolioAITextarea" style="min-height:70px;" placeholder="1. Copiar prompt.  2. Pegarlo en Claude.ai.  3. Pegar acá la respuesta y Procesar."></textarea>
+        <div class="ai-actions">
+          <button class="btn btn-sm" id="btnCopyPortfolioPrompt" type="button">Copiar prompt</button>
+          <button class="btn btn-sm primary" id="btnProcessPortfolio" type="button">Procesar</button>
+        </div>
+        <div class="ai-status" id="portfolioAIStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-dock">
+    <div class="ai-dock-top">
+      <div class="ai-dock-title">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+        <div><h3>Consola IA</h3><div class="ai-dock-sub" id="aiSub">Análisis vía Claude.ai — copiar, pegar, listo</div></div>
+      </div>
+      <span class="free-pill">GRATIS · SIN API KEY</span>
+    </div>
+    <textarea class="ai-textarea" id="aiTextarea" placeholder="1. Click en &quot;Copiar prompt&quot;.  2. Pégalo en una conversación nueva de Claude.ai.  3. Pega acá la respuesta que te devuelva y click en &quot;Procesar&quot;."></textarea>
+    <div class="ai-actions">
+      <button class="btn" id="btnCopyPrompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar prompt</button>
+      <button class="btn primary" id="btnProcess"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>Procesar respuesta</button>
+    </div>
+    <div class="ai-status" id="aiStatus"></div>
+  </div>
+</main>
+
+<footer class="app-note">Nemo · datos de mercado vía Yahoo Finance, actualizados automáticamente · uso personal</footer>
+
+<script>
+/* =========================================================
+   Lógica pura (probada aparte con Node en app-logic.js)
+   ========================================================= */
+function semaforoClass(score){if(score===null||score===undefined)return"n";if(score>=7)return"g";if(score>=4)return"a";return"r";}
+const SECTOR_AVATAR={Banca:"bank",Financiero:"bank",Utilities:"util",Minería:"mining",Energía:"mining",Materiales:"mining",Holding:"hold","ETF índice":"fund","Renta inmobiliaria":"fund","Renta fija":"fund"};
+function sectorAvatarClass(sector){return SECTOR_AVATAR[sector]||"hold";}
+function formatCLP(value){if(value===null||value===undefined)return"—";return new Intl.NumberFormat("es-CL",{maximumFractionDigits:value<100?2:0}).format(value);}
+function formatPct(value){if(value===null||value===undefined)return"—";return value.toFixed(2).replace(".",",")+"%";}
+function sortStocks(stocks,mode){
+  const withScore=(s)=>{if(mode==="crecimiento")return s.scoreCrecimiento;if(mode==="mixta"){if(s.scoreCrecimiento===null||s.scoreCrecimiento===undefined)return s.scoreDividendo;return(s.scoreDividendo+s.scoreCrecimiento)/2;}return s.scoreDividendo;};
+  return[...stocks].filter((s)=>!s.error).sort((a,b)=>{const sa=withScore(a);const sb=withScore(b);if(sa===null||sa===undefined)return 1;if(sb===null||sb===undefined)return-1;return sb-sa;});
+}
+function computeKpis(data){
+  const ok=data.stocks.filter((s)=>!s.error);
+  const acciones=ok.filter((s)=>s.category==="accion");
+  const yields=acciones.map((s)=>s.dividendYieldPct).filter((v)=>v!==null&&v!==undefined);
+  const yieldPromedio=yields.length?yields.reduce((a,b)=>a+b,0)/yields.length:null;
+  const mejor=ok.filter((s)=>s.scoreDividendo!==null&&s.scoreDividendo!==undefined).sort((a,b)=>b.scoreDividendo-a.scoreDividendo)[0]||null;
+  const now=new Date();
+  const proximos=ok.filter((s)=>s.exDividendDate).map((s)=>({...s,_date:new Date(s.exDividendDate)})).filter((s)=>s._date>=now).sort((a,b)=>a._date-b._date);
+  const proximoDividendo=proximos[0]?{nemo:proximos[0].nemo,date:proximos[0]._date,days:Math.ceil((proximos[0]._date-now)/(1000*60*60*24))}:null;
+  return{totalOk:ok.length,totalTickers:data.totalTickers,yieldPromedio,mejor,proximoDividendo};
+}
+function buildDividendCalendar(stocks,maxItems){
+  maxItems=maxItems||8;const now=new Date();
+  return stocks.filter((s)=>!s.error&&s.exDividendDate).map((s)=>({...s,_date:new Date(s.exDividendDate)})).filter((s)=>s._date>=now).sort((a,b)=>a._date-b._date).slice(0,maxItems)
+    .map((s)=>({nemo:s.nemo,name:s.name,date:s._date,day:s._date.getDate(),month:s._date.toLocaleDateString("es-CL",{month:"short"}).replace(".","")}));
+}
+function buildAIPrompt(stocks){
+  const ok=stocks.filter((s)=>!s.error);
+  const lines=ok.map((s)=>{
+    const base=`${s.nemo} | ${s.name} | sector: ${s.sector} | categoría: ${s.category} | precio: ${s.price} ${s.currency} | yield: ${s.dividendYieldPct??"n/d"}%`;
+    if(s.category==="fondo")return base;
+    return base+` | payout: ${s.payoutRatioPct??"n/d"}% | deuda/patrimonio: ${s.debtToEquity??"n/d"} | crecimiento utilidades: ${s.earningsGrowthPct??"n/d"}% | crecimiento ingresos: ${s.revenueGrowthPct??"n/d"}% | ROE: ${s.roePct??"n/d"}% | score dividendo (regla automática): ${s.scoreDividendo??"n/d"} | score crecimiento (regla automática): ${s.scoreCrecimiento??"n/d"}`;
+  });
+  return `Eres un analista financiero. Te paso datos fundamentales de ${ok.length} instrumentos de la Bolsa de Santiago (acciones y fondos/ETF). Para cada uno, dame un veredicto breve (máx 20 palabras) y hasta 2 alertas de riesgo si corresponde, en base a estos datos (no inventes datos que no te doy).\n\nResponde SOLO con un array JSON, sin texto antes ni después, con este formato exacto:\n[{"nemo":"CHILE","veredicto":"...","alertas":["..."]}]\n\nDatos:\n`+lines.join("\n");
+}
+function parseAIResponse(rawText){
+  if(!rawText||!rawText.trim())throw new Error("Pega primero la respuesta de la IA en el cuadro de texto.");
+  let cleaned=rawText.trim();
+  cleaned=cleaned.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```\s*$/i,"");
+  const start=cleaned.indexOf("[");const end=cleaned.lastIndexOf("]");
+  if(start===-1||end===-1)throw new Error("No encontré un array JSON en el texto pegado. Revisa que hayas copiado la respuesta completa.");
+  cleaned=cleaned.slice(start,end+1);
+  let parsed;
+  try{parsed=JSON.parse(cleaned);}catch(e){throw new Error("El JSON pegado no es válido: "+e.message);}
+  if(!Array.isArray(parsed))throw new Error('Esperaba un array JSON, ej: [{...}, {...}]');
+  const map={};
+  for(const item of parsed){if(item&&item.nemo){map[item.nemo.toUpperCase()]={veredicto:item.veredicto||"",alertas:Array.isArray(item.alertas)?item.alertas:[]};}}
+  return map;
+}function mergeAIOverlay(stocks,overlayMap){
+  return stocks.map((s)=>{const overlay=overlayMap[s.nemo.toUpperCase()];return overlay?{...s,iaVeredicto:overlay.veredicto,iaAlertas:overlay.alertas}:s;});
+}
+function normalizeSearch(str){return(str||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function filterStocks(stocks,query){
+  const q=normalizeSearch(query);
+  if(!q)return stocks;
+  return stocks.filter((s)=>normalizeSearch(s.nemo).includes(q)||normalizeSearch(s.name).includes(q));
+}
+function paginate(items,page,pageSize){
+  const totalPages=Math.max(1,Math.ceil(items.length/pageSize));
+  const safePage=Math.min(Math.max(1,page),totalPages);
+  const start=(safePage-1)*pageSize;
+  return{items:items.slice(start,start+pageSize),page:safePage,totalPages,totalItems:items.length};
+}
+const PAGE_SIZE=20;
+function getUniqueSectors(stocks){const set=new Set(stocks.filter((s)=>!s.error).map((s)=>s.sector));return[...set].sort();}
+const SECTOR_FILTER_ALL="__ALL__";
+const SECTOR_FILTER_FUNDS="__FONDOS__";
+function filterBySector(stocks,sectorFilter){
+  if(!sectorFilter||sectorFilter===SECTOR_FILTER_ALL)return stocks;
+  if(sectorFilter===SECTOR_FILTER_FUNDS)return stocks.filter((s)=>s.category==="fondo");
+  return stocks.filter((s)=>s.sector===sectorFilter);
+}
+function columnSortValue(stock,column,scoreMode){
+  switch(column){
+    case"nemo":return stock.nemo;
+    case"price":return stock.price;
+    case"change":return stock.change;
+    case"yield":return stock.dividendYieldPct;
+    case"score":
+      if(scoreMode==="crecimiento")return stock.scoreCrecimiento;
+      if(scoreMode==="mixta"){if(stock.scoreCrecimiento===null||stock.scoreCrecimiento===undefined)return stock.scoreDividendo;return(stock.scoreDividendo+stock.scoreCrecimiento)/2;}
+      return stock.scoreDividendo;
+    default:return null;
+  }
+}
+function sortStocksByColumn(stocks,column,direction,scoreMode){
+  const dir=direction==="asc"?1:-1;
+  return[...stocks].filter((s)=>!s.error).sort((a,b)=>{
+    const va=columnSortValue(a,column,scoreMode);const vb=columnSortValue(b,column,scoreMode);
+    if(va===null||va===undefined)return 1;if(vb===null||vb===undefined)return-1;
+    if(typeof va==="string")return dir*va.localeCompare(vb);
+    return dir*(va-vb);
+  });
+}
+function computeReturnFromSparkline(sparkline){
+  if(!sparkline||sparkline.length<2)return null;
+  const first=sparkline[0];const last=sparkline[sparkline.length-1];
+  if(!first)return null;
+  return((last-first)/first)*100;
+}
+function computePortfolioSparklineReturn(holdings,stocksByTicker){
+  let weightedReturnSum=0,totalWeight=0;const sinHistorial=[];
+  for(const h of holdings){
+    const stock=stocksByTicker[h.ticker.toUpperCase()];
+    if(!stock||stock.error||stock.price===null)continue;
+    const ret=computeReturnFromSparkline(stock.sparkline);
+    const weight=stock.price*h.shares;
+    if(ret===null){sinHistorial.push(h.ticker);continue;}
+    weightedReturnSum+=ret*weight;totalWeight+=weight;
+  }
+  if(totalWeight===0)return{returnPct:null,sinHistorial};
+  return{returnPct:weightedReturnSum/totalWeight,sinHistorial};
+}
+function buildSparklinePoints(prices,width,height){
+  width=width||64;height=height||24;
+  if(!prices||prices.length<2)return null;
+  const min=Math.min(...prices);const max=Math.max(...prices);const range=max-min||1;
+  const step=width/(prices.length-1);
+  return prices.map((p,i)=>{
+    const x=Math.round(i*step*100)/100;
+    const y=Math.round((height-((p-min)/range)*height)*100)/100;
+    return x+","+y;
+  }).join(" ");
+}
+function sparklineTrend(prices){
+  if(!prices||prices.length<2)return"flat";
+  if(prices[prices.length-1]>prices[0])return"up";
+  if(prices[prices.length-1]<prices[0])return"down";
+  return"flat";
+}
+
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+const ALLOC_COLORS=["var(--blue-1)","var(--brand-1)","var(--gold)","var(--positive)","var(--text-faint)"];
+
+/* --- Análisis IA enfocado en la cartera (probado en app-logic.js) --- */
+function buildPortfolioAIPrompt(holdings,stocksByTicker){
+  const lines=holdings.map((h)=>{
+    const s=stocksByTicker[h.ticker.toUpperCase()];
+    if(!s||s.error)return`${h.ticker.toUpperCase()} | ${h.shares} acciones | costo promedio: $${h.avgCost} (sin datos de mercado disponibles hoy)`;
+    const value=s.price!=null?s.price*h.shares:null;
+    const gainPct=value!=null&&h.avgCost>0?((value-h.avgCost*h.shares)/(h.avgCost*h.shares))*100:null;
+    return`${h.ticker.toUpperCase()} | ${s.name} | sector: ${s.sector} | ${h.shares} acciones | costo promedio: $${h.avgCost} | precio actual: $${s.price} | ganancia/pérdida: ${gainPct!==null?gainPct.toFixed(1)+"%":"n/d"} | yield: ${s.dividendYieldPct??"n/d"}% | payout: ${s.payoutRatioPct??"n/d"}% | score dividendo: ${s.scoreDividendo??"n/d"} | score crecimiento: ${s.scoreCrecimiento??"n/d"}`;
+  });
+  return`Eres un analista financiero. Te paso el detalle de una cartera personal de ${holdings.length} posiciones en la Bolsa de Santiago. Analiza la cartera en su conjunto (no ticker por ticker): concentración por sector o por posición individual, nivel de riesgo general, y da sugerencias concretas de diversificación o ajuste si corresponde. Basa todo SOLO en los datos que te doy, no inventes cifras.\n\nResponde SOLO con un objeto JSON, sin texto antes ni después, con este formato exacto:\n{"resumen":"...","concentracion":"...","riesgos":["...","..."],"sugerencias":["...","..."]}\n\nCartera:\n`+lines.join("\n");
+}
+function parsePortfolioAIResponse(rawText){
+  if(!rawText||!rawText.trim())throw new Error("Pega primero la respuesta de la IA en el cuadro de texto.");
+  let cleaned=rawText.trim();
+  cleaned=cleaned.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```\s*$/i,"");
+  const start=cleaned.indexOf("{");const end=cleaned.lastIndexOf("}");
+  if(start===-1||end===-1)throw new Error("No encontré un objeto JSON en el texto pegado. Revisa que hayas copiado la respuesta completa.");
+  cleaned=cleaned.slice(start,end+1);
+  let parsed;
+  try{parsed=JSON.parse(cleaned);}catch(e){throw new Error("El JSON pegado no es válido: "+e.message);}
+  if(typeof parsed!=="object"||parsed===null||Array.isArray(parsed))throw new Error('Esperaba un objeto JSON, ej: {"resumen": "...", ...}');
+  return{
+    resumen:typeof parsed.resumen==="string"?parsed.resumen:"",
+    concentracion:typeof parsed.concentracion==="string"?parsed.concentracion:"",
+    riesgos:Array.isArray(parsed.riesgos)?parsed.riesgos:[],
+    sugerencias:Array.isArray(parsed.sugerencias)?parsed.sugerencias:[],
+  };
+}
+
+/* =========================================================
+   Lógica pura de cartera (probada aparte en portfolio-logic.js)
+   ========================================================= */
+function indexStocksByTicker(stocks){const map={};for(const s of stocks)map[s.nemo.toUpperCase()]=s;return map;}
+function computePortfolioValue(holdings,stocksByTicker){
+  if(!holdings.length)return null;
+  let totalValue=0,totalCost=0,hasAnyPrice=false;const unpriced=[];
+  for(const h of holdings){
+    const stock=stocksByTicker[h.ticker.toUpperCase()];
+    totalCost+=h.avgCost*h.shares;
+    if(stock&&stock.price!==null&&stock.price!==undefined&&!stock.error){totalValue+=stock.price*h.shares;hasAnyPrice=true;}
+    else{unpriced.push(h.ticker);}
+  }
+  return{totalValue:hasAnyPrice?totalValue:null,totalCost,gainLoss:hasAnyPrice?totalValue-totalCost:null,gainLossPct:hasAnyPrice&&totalCost>0?((totalValue-totalCost)/totalCost)*100:null,unpriced};
+}
+function computeYieldOnCost(holdings,stocksByTicker){
+  let totalAnnualDiv=0,totalCostConDato=0;
+  for(const h of holdings){
+    const stock=stocksByTicker[h.ticker.toUpperCase()];
+    if(!stock||stock.error||stock.price===null)continue;
+    if(stock.dividendYieldPct===null||stock.dividendYieldPct===undefined)continue;
+    const annualDivPerShare=stock.price*(stock.dividendYieldPct/100);
+    totalAnnualDiv+=annualDivPerShare*h.shares;totalCostConDato+=h.avgCost*h.shares;
+  }
+  if(totalCostConDato===0)return null;
+  return(totalAnnualDiv/totalCostConDato)*100;
+}
+/* --- Gráfico de torta: agrupa por nemotécnico y calcula el % sobre el valor de mercado actual --- */
+const PIE_COLORS=["#5B7FFF","#E8935B","#E8B84B","#3ED9A6","#8B6CFF","#D65F82","#4FB3D9","#B7D957","#F16565","#9AA3B5","#C68BE8","#6FD1C2"];
+function computePortfolioPie(holdings,stocksByTicker){
+  const byTicker={};const sinPrecio=[];let total=0;
+  for(const h of holdings){
+    const t=h.ticker.toUpperCase();
+    const stock=stocksByTicker[t];
+    if(!stock||stock.error||stock.price===null||stock.price===undefined){if(!sinPrecio.includes(t))sinPrecio.push(t);continue;}
+    const value=stock.price*h.shares;
+    byTicker[t]=(byTicker[t]||0)+value;total+=value;
+  }
+  const slices=Object.entries(byTicker)
+    .map(([ticker,value])=>({ticker,value,pct:total>0?(value/total)*100:0}))
+    .sort((a,b)=>b.value-a.value);
+  return{slices,total,sinPrecio};
+}
+function buildPieArcs(slices,cx,cy,r){
+  let angle=-Math.PI/2;
+  const f=(n)=>Math.round(n*100)/100;
+  return slices.map((s)=>{
+    if(s.pct>=99.999)return{...s,full:true,d:null};
+    const sweep=(s.pct/100)*2*Math.PI;
+    const a0=angle,a1=angle+sweep;angle=a1;
+    const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+    const large=sweep>Math.PI?1:0;
+    return{...s,full:false,d:`M ${cx} ${cy} L ${f(x0)} ${f(y0)} A ${r} ${r} 0 ${large} 1 ${f(x1)} ${f(y1)} Z`};
+  });
+}
+function computeNextPortfolioDividend(holdings,stocksByTicker){
+  const heldTickers=new Set(holdings.map((h)=>h.ticker.toUpperCase()));
+  const now=new Date();
+  const candidatos=Object.values(stocksByTicker)
+    .filter((s)=>heldTickers.has(s.nemo.toUpperCase())&&!s.error&&s.exDividendDate)
+    .map((s)=>({...s,_date:new Date(s.exDividendDate)})).filter((s)=>s._date>=now).sort((a,b)=>a._date-b._date);
+  if(!candidatos.length)return null;
+  const next=candidatos[0];
+  return{nemo:next.nemo,name:next.name,date:next._date,days:Math.ceil((next._date-now)/(1000*60*60*24))};
+}
+function computePortfolioAllocation(holdings,stocksByTicker,maxSlices){
+  maxSlices=maxSlices||5;const items=[];let total=0;
+  for(const h of holdings){
+    const stock=stocksByTicker[h.ticker.toUpperCase()];
+    if(!stock||stock.error||stock.price===null||stock.price===undefined)continue;
+    const value=stock.price*h.shares;items.push({ticker:h.ticker.toUpperCase(),value});total+=value;
+  }
+  if(!items.length)return[];
+  items.sort((a,b)=>b.value-a.value);
+  const top=items.slice(0,maxSlices-1);
+  const restValue=items.slice(maxSlices-1).reduce((s,it)=>s+it.value,0);
+  const result=top.map((it)=>({ticker:it.ticker,value:it.value,pct:(it.value/total)*100}));
+  if(restValue>0)result.push({ticker:"Otros",value:restValue,pct:(restValue/total)*100});
+  return result;
+}
+
+/* =========================================================
+   Glue de DOM / estado de la app
+   ========================================================= */
+const state={data:null,sortMode:"dividendos",aiOverlay:{},portfolio:[],divLog:[],editingHoldingId:null,searchQuery:"",currentPage:1,portfolioAI:null,sectorFilter:SECTOR_FILTER_ALL,sortColumn:"score",sortDirection:"desc",watchlist:[],showFavoritesOnly:false,expandedTickers:new Set()};
+
+function loadAIOverlayFromStorage(){
+  try{
+    const raw=localStorage.getItem("nemo_ai_overlay");
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    state.aiOverlay=saved.overlay||{};
+    if(saved.timestamp){document.getElementById("aiSub").textContent="Último análisis IA: "+new Date(saved.timestamp).toLocaleString("es-CL");}
+  }catch(e){/* si algo quedó corrupto en localStorage, seguimos sin overlay */}
+}
+function saveAIOverlayToStorage(){
+  localStorage.setItem("nemo_ai_overlay",JSON.stringify({overlay:state.aiOverlay,timestamp:new Date().toISOString()}));
+}
+
+function loadPortfolioFromStorage(){
+  try{const raw=localStorage.getItem("nemo_portfolio");state.portfolio=raw?JSON.parse(raw):[];}
+  catch(e){state.portfolio=[];}
+}
+function savePortfolioToStorage(){localStorage.setItem("nemo_portfolio",JSON.stringify(state.portfolio));}
+
+function loadDivLogFromStorage(){
+  try{const raw=localStorage.getItem("nemo_dividend_log");state.divLog=raw?JSON.parse(raw):[];}
+  catch(e){state.divLog=[];}
+}
+function saveDivLogToStorage(){localStorage.setItem("nemo_dividend_log",JSON.stringify(state.divLog));}
+
+function loadPortfolioAIFromStorage(){
+  try{
+    const raw=localStorage.getItem("nemo_portfolio_ai");
+    if(!raw)return;
+    state.portfolioAI=JSON.parse(raw);
+  }catch(e){state.portfolioAI=null;}
+}
+function savePortfolioAIToStorage(){localStorage.setItem("nemo_portfolio_ai",JSON.stringify(state.portfolioAI));}
+
+function loadWatchlistFromStorage(){
+  try{const raw=localStorage.getItem("nemo_watchlist");state.watchlist=raw?JSON.parse(raw):[];}
+  catch(e){state.watchlist=[];}
+}
+function saveWatchlistToStorage(){localStorage.setItem("nemo_watchlist",JSON.stringify(state.watchlist));}
+
+function currentStocksWithOverlay(){
+  return mergeAIOverlay(state.data.stocks,state.aiOverlay);
+}
+
+function render(){
+  const stocks=currentStocksWithOverlay();
+  const stocksByTicker=indexStocksByTicker(state.data.stocks);
+  const heldSet=new Set(state.portfolio.map((h)=>h.ticker.toUpperCase()));
+
+  const portfolioValue=computePortfolioValue(state.portfolio,stocksByTicker);
+  const portfolioYoc=computeYieldOnCost(state.portfolio,stocksByTicker);
+  const portfolioNext=computeNextPortfolioDividend(state.portfolio,stocksByTicker);
+
+  // Cada sección se dibuja en su propio try/catch: si una tiene un bug, las
+  // demás igual se terminan de mostrar (en vez de que un error en un panel
+  // deje a medio dibujar todo lo que viene después).
+  const seguro=(nombre,fn)=>{
+    try{fn();}catch(e){console.error(`Nemo: error dibujando "${nombre}":`,e);}
+  };
+
+  seguro("kpis",()=>renderKpis(computeKpis({...state.data,stocks}),{value:portfolioValue,yoc:portfolioYoc,next:portfolioNext}));
+
+  const sorted=sortStocksByColumn(stocks,state.sortColumn,state.sortDirection,state.sortMode);
+  const bySector=filterBySector(sorted,state.sectorFilter);
+  const byFavorites=state.showFavoritesOnly?bySector.filter((s)=>state.watchlist.includes(s.nemo.toUpperCase())):bySector;
+  const filtered=filterStocks(byFavorites,state.searchQuery);
+  const paged=paginate(filtered,state.currentPage,PAGE_SIZE);
+  state.currentPage=paged.page; // por si veníamos de una página que ya no existe (ej: al buscar)
+
+  seguro("tabla",()=>renderTable(paged.items,heldSet));
+  seguro("paginación",()=>renderPagination(paged));
+  seguro("chips de sector",()=>renderSectorChips(stocks));
+  seguro("headers ordenables",()=>renderSortHeaders());
+  seguro("cartera vs IPSA",()=>renderBenchmarkCard(stocksByTicker));
+  seguro("calendario",()=>renderCalendar(buildDividendCalendar(stocks)));
+  seguro("tarjeta de cartera",()=>renderPortfolioCard(portfolioValue,stocksByTicker));
+  seguro("distribución de cartera",()=>renderAllocationLegend(computePortfolioAllocation(state.portfolio,stocksByTicker)));
+  seguro("gráfico de torta de la cartera",()=>renderPortfolioPie(stocksByTicker));
+  seguro("análisis IA de cartera",()=>renderPortfolioAICard());
+
+  const failed=state.data.failedTickers||[];
+  const noteEl=document.getElementById("tableNote");
+  noteEl.textContent=failed.length?`${failed.length} instrumento(s) sin datos hoy: `+failed.map((f)=>f.nemo).join(", "):"Todos los instrumentos tienen datos hoy.";
+  document.getElementById("lastUpdated").textContent="Actualizado "+new Date(state.data.lastUpdated).toLocaleString("es-CL");
+  document.getElementById("universeNote").textContent=state.searchQuery?`${filtered.length} resultado(s) de ${state.data.totalTickers}`:`${state.data.totalTickers} instrumentos · IPSA + adicionales`;
+}
+
+function renderKpis(k,portfolio){
+  const hasPortfolio=state.portfolio.length>0;
+  if(hasPortfolio){
+    document.querySelector('.kpi-card.c1 .kpi-label').textContent="Valor cartera";
+    document.getElementById("kpiDatos").textContent=portfolio.value.totalValue!==null?"$"+formatCLP(portfolio.value.totalValue):"$"+formatCLP(portfolio.value.totalCost)+" (costo)";
+    document.getElementById("kpiDatosFoot").textContent=portfolio.value.gainLossPct!==null?(portfolio.value.gainLossPct>=0?"+":"")+portfolio.value.gainLossPct.toFixed(1)+"% vs costo":(portfolio.value.unpriced.length?portfolio.value.unpriced.length+" posición(es) sin precio hoy":"");
+
+    document.querySelector('.kpi-card.c3 .kpi-label').textContent="Yield on cost";
+    document.getElementById("kpiMejor").textContent=portfolio.yoc!==null?formatPct(portfolio.yoc):"—";
+    document.getElementById("kpiMejorFoot").textContent="ponderado por costo de cartera";
+
+    document.querySelector('.kpi-card.c4 .kpi-label').textContent="Próximo pago (cartera)";
+    if(portfolio.next){document.getElementById("kpiProximo").textContent=portfolio.next.days+" días";document.getElementById("kpiProximoFoot").textContent=portfolio.next.nemo+" · "+portfolio.next.date.toLocaleDateString("es-CL");}
+    else{document.getElementById("kpiProximo").textContent="—";document.getElementById("kpiProximoFoot").textContent="sin fechas próximas entre tus posiciones";}
+  }else{
+    document.querySelector('.kpi-card.c1 .kpi-label').textContent="Datos disponibles";
+    document.getElementById("kpiDatos").textContent=k.totalOk+"/"+k.totalTickers;
+    document.getElementById("kpiDatosFoot").textContent="instrumentos con datos hoy";
+
+    document.querySelector('.kpi-card.c3 .kpi-label').textContent="Mejor score hoy";
+    if(k.mejor){document.getElementById("kpiMejor").textContent=k.mejor.scoreDividendo.toFixed(1);document.getElementById("kpiMejorFoot").textContent=k.mejor.nemo+" · "+k.mejor.name;}
+
+    document.querySelector('.kpi-card.c4 .kpi-label').textContent="Próximo dividendo";
+    if(k.proximoDividendo){document.getElementById("kpiProximo").textContent=k.proximoDividendo.days+" días";document.getElementById("kpiProximoFoot").textContent=k.proximoDividendo.nemo+" · "+k.proximoDividendo.date.toLocaleDateString("es-CL");}
+    else{document.getElementById("kpiProximo").textContent="—";document.getElementById("kpiProximoFoot").textContent="sin fechas próximas";}
+  }
+}
+
+function renderTable(sorted,heldSet){
+  const tbody=document.getElementById("stocksBody");
+  if(!sorted.length){
+    const msg=state.searchQuery?`Sin resultados para "${escapeHtml(state.searchQuery)}".`:"No hay instrumentos con datos.";
+    tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--text-faint);padding:24px;">${msg}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=sorted.map((s)=>{
+    const score=state.sortMode==="crecimiento"?s.scoreCrecimiento:(state.sortMode==="mixta"?(s.scoreCrecimiento!=null?(s.scoreDividendo+s.scoreCrecimiento)/2:s.scoreDividendo):s.scoreDividendo);
+    const scoreDisplay=score!==null&&score!==undefined?score.toFixed(1):"—";
+    const scorePct=score!==null&&score!==undefined?Math.max(0,Math.min(100,score*10)):0;
+    const changeClass=s.change>0?"change-up":(s.change<0?"change-down":"");
+    const changeSign=s.change>0?"+":"";
+    const initials=s.nemo.replace(/[^A-Z]/gi,"").slice(0,2).toUpperCase();
+    const fondoBadge=s.category==="fondo"?'<span class="badge-etf">FONDO</span>':"";
+    const heldBadge=heldSet&&heldSet.has(s.nemo.toUpperCase())?'<span class="held-tag">EN CARTERA</span>':"";
+    const iaLine=s.iaVeredicto?`<div class="ia-verdict">💬 ${escapeHtml(s.iaVeredicto)}</div>`:"";
+    const rowClass=heldSet&&heldSet.has(s.nemo.toUpperCase())?"held-row":"";
+    const points=buildSparklinePoints(s.sparkline,64,24);
+    const trend=sparklineTrend(s.sparkline);
+    const sparkColor=trend==="up"?"#3ED9A6":(trend==="down"?"#F16565":"#5B6270");
+    const sparkCell=points
+      ?`<svg class="spark" width="64" height="24" viewBox="0 0 64 24"><polyline points="${points}" fill="none" stroke="${sparkColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      :'<span class="spark-empty">sin historial</span>';
+    const isFav=state.watchlist.includes(s.nemo.toUpperCase());
+    const isOpen=state.expandedTickers.has(s.nemo.toUpperCase());
+    const starBtn=`<button class="star-btn ${isFav?"active":""}" data-star="${s.nemo}" title="Favorito" type="button"><svg viewBox="0 0 24 24" fill="${isFav?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>`;
+    const expandBtn=`<button class="expand-btn ${isOpen?"open":""}" data-expand="${s.nemo}" title="Más detalle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>`;
+    const row=`<tr class="${rowClass}">
+      <td><div class="name-cell">
+        ${expandBtn}${starBtn}
+        <div class="avatar ${sectorAvatarClass(s.sector)}">${initials}</div>
+        <div><div class="ticker-name">${s.nemo}${fondoBadge}${heldBadge} <span class="semaforo ${semaforoClass(s.scoreDividendo)}" style="margin-left:6px"></span></div>
+        <div class="ticker-full">${escapeHtml(s.name)}</div>${iaLine}</div>
+      </div></td>
+      <td class="col-spark spark-cell">${sparkCell}</td>
+      <td class="num">$${formatCLP(s.price)}</td>
+      <td class="num ${changeClass}">${s.change!==null&&s.change!==undefined?changeSign+s.change.toFixed(2)+"%":"—"}</td>
+      <td class="num ${s.dividendYieldPct?"yield-pos":""}">${formatPct(s.dividendYieldPct)}</td>
+      <td class="num"><div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:${scorePct}%"></div></div><span class="score-num">${scoreDisplay}</span></div></td>
+    </tr>`;
+    const detailRow=isOpen?`<tr class="detail-row"><td colspan="6"><div class="detail-grid">
+        <div class="detail-item"><div class="l">Rango 52 sem.</div><div class="v">$${formatCLP(s.fiftyTwoWeekLow)} – $${formatCLP(s.fiftyTwoWeekHigh)}</div></div>
+        <div class="detail-item"><div class="l">Payout ratio</div><div class="v">${formatPct(s.payoutRatioPct)}</div></div>
+        <div class="detail-item"><div class="l">Deuda/Patrimonio</div><div class="v">${s.debtToEquity!==null&&s.debtToEquity!==undefined?s.debtToEquity.toFixed(1):"—"}</div></div>
+        <div class="detail-item"><div class="l">ROE</div><div class="v">${formatPct(s.roePct)}</div></div>
+        <div class="detail-item"><div class="l">Crec. utilidades</div><div class="v">${formatPct(s.earningsGrowthPct)}</div></div>
+        <div class="detail-item"><div class="l">Crec. ingresos</div><div class="v">${formatPct(s.revenueGrowthPct)}</div></div>
+        <div class="detail-item"><div class="l">Sector</div><div class="v">${escapeHtml(s.sector)}</div></div>
+        <div class="detail-item"><div class="l">Próx. dividendo</div><div class="v">${s.exDividendDate?new Date(s.exDividendDate).toLocaleDateString("es-CL"):"sin fecha"}</div></div>
+      </div></td></tr>`:"";
+    return row+detailRow;
+  }).join("");
+}
+
+function renderPagination(paged){
+  const el=document.getElementById("pagination");
+  if(paged.totalItems===0){el.innerHTML="";return;}
+  el.innerHTML=`
+    <div class="pg-info">Página ${paged.page} de ${paged.totalPages} · ${paged.totalItems} instrumento(s)</div>
+    <div class="pg-btns">
+      <button id="btnPrevPage" type="button" ${paged.page<=1?"disabled":""}>← Anterior</button>
+      <button id="btnNextPage" type="button" ${paged.page>=paged.totalPages?"disabled":""}>Siguiente →</button>
+    </div>`;
+  const prevBtn=document.getElementById("btnPrevPage");
+  const nextBtn=document.getElementById("btnNextPage");
+  if(prevBtn)prevBtn.addEventListener("click",()=>{state.currentPage=Math.max(1,paged.page-1);render();});
+  if(nextBtn)nextBtn.addEventListener("click",()=>{state.currentPage=Math.min(paged.totalPages,paged.page+1);render();});
+}
+
+function renderSectorChips(stocks){
+  const el=document.getElementById("sectorChips");
+  const sectors=getUniqueSectors(stocks);
+  const hasFondos=stocks.some((s)=>s.category==="fondo");
+  const chips=[{value:SECTOR_FILTER_ALL,label:"Todos"}];
+  if(hasFondos)chips.push({value:SECTOR_FILTER_FUNDS,label:"Fondos"});
+  for(const sec of sectors)chips.push({value:sec,label:sec});
+
+  el.innerHTML=chips.map((c)=>
+    `<button class="chip ${state.sectorFilter===c.value?"active":""}" data-sector="${escapeHtml(c.value)}" type="button">${escapeHtml(c.label)}</button>`
+  ).join("")+
+    `<button class="chip ${state.showFavoritesOnly?"active":""}" id="chipFavoritos" type="button">★ Favoritos</button>`;
+}
+
+function renderSortHeaders(){
+  document.querySelectorAll("th.sortable").forEach((th)=>{
+    const col=th.dataset.col;
+    const arrow=th.querySelector(".sort-arrow");
+    if(col===state.sortColumn){
+      th.classList.add("sort-active");
+      arrow.textContent=state.sortDirection==="asc"?"▲":"▼";
+    }else{
+      th.classList.remove("sort-active");
+      arrow.textContent="";
+    }
+  });
+}
+
+function renderBenchmarkCard(stocksByTicker){
+  const card=document.getElementById("benchmarkCard");
+  const benchmark=state.data.benchmark;
+  if(!state.portfolio.length||!benchmark||benchmark.error){card.style.display="none";return;}
+  card.style.display="block";
+
+  const el=document.getElementById("benchmarkResult");
+  const portfolioResult=computePortfolioSparklineReturn(state.portfolio,stocksByTicker);
+  const benchmarkReturn=(benchmark.sparkline&&benchmark.sparkline.length>=2)?computeReturnFromSparkline(benchmark.sparkline):null;
+
+  if(portfolioResult.returnPct===null||benchmarkReturn===null){
+    el.innerHTML=`<div class="bench-note">Todavía no hay suficiente historial de precios para comparar (se necesitan al menos 2 días de datos). Se completa solo con las próximas corridas del motor de datos.</div>`;
+    return;
+  }
+
+  const pClass=portfolioResult.returnPct>=0?"up":"down";
+  const bClass=benchmarkReturn>=0?"up":"down";
+  const diff=portfolioResult.returnPct-benchmarkReturn;
+  const diffTxt=diff>=0?`+${diff.toFixed(1)} pts sobre el IPSA`:`${diff.toFixed(1)} pts bajo el IPSA`;
+
+  el.innerHTML=`
+    <div class="bench-row"><span class="bench-label">Tu cartera</span><span class="bench-value ${pClass}">${portfolioResult.returnPct>=0?"+":""}${portfolioResult.returnPct.toFixed(1)}%</span></div>
+    <div class="bench-row"><span class="bench-label">IPSA (índice)</span><span class="bench-value ${bClass}">${benchmarkReturn>=0?"+":""}${benchmarkReturn.toFixed(1)}%</span></div>
+    <div class="bench-note">${diffTxt} en los últimos ~3 meses. Compara el mismo período para ambos (no tu costo de compra), y asume que no cambiaste la cantidad de acciones en esa ventana.${portfolioResult.sinHistorial.length?" Sin historial todavía: "+portfolioResult.sinHistorial.join(", ")+".":""}</div>
+  `;
+}
+
+function renderCalendar(items){
+  const el=document.getElementById("calList");
+  if(!items.length){el.innerHTML='<div class="empty-note">No hay pagos próximos registrados en los datos actuales.</div>';return;}
+  el.innerHTML=items.map((it)=>{
+    const days=Math.ceil((it.date-new Date())/(1000*60*60*24));
+    return `<div class="cal-row">
+      <div class="cal-date"><div class="d">${it.day}</div><div class="m">${it.month}</div></div>
+      <div class="cal-info"><div class="cal-ticker">${it.nemo}</div><div class="cal-company">${escapeHtml(it.name)}</div></div>
+      <div class="cal-days">${days}d</div>
+    </div>`;
+  }).join("");
+}
+
+function escapeHtml(str){
+  const div=document.createElement("div");div.textContent=str==null?"":str;return div.innerHTML;
+}
+
+/* --- Cartera --- */
+function renderPortfolioCard(portfolioValue,stocksByTicker){
+  const emptyEl=document.getElementById("portfolioEmpty");
+  const listEl=document.getElementById("portfolioList");
+  const noteEl=document.getElementById("portfolioNote");
+  noteEl.textContent=state.portfolio.length?state.portfolio.length+" posición(es)":"";
+
+  if(!state.portfolio.length){emptyEl.style.display="block";listEl.innerHTML="";return;}
+  emptyEl.style.display="none";
+
+  listEl.innerHTML=state.portfolio.map((h)=>{
+    const stock=stocksByTicker[h.ticker.toUpperCase()];
+    const value=stock&&stock.price!=null&&!stock.error?stock.price*h.shares:null;
+    const cost=h.avgCost*h.shares;
+    const gainPct=value!==null&&cost>0?((value-cost)/cost)*100:null;
+    return `<div class="holding-row">
+      <div class="holding-main">
+        <div class="holding-ticker">${escapeHtml(h.ticker.toUpperCase())}</div>
+        <div class="holding-sub">${h.shares} acciones · costo $${formatCLP(h.avgCost)}</div>
+      </div>
+      <div>
+        <div class="holding-value">${value!==null?"$"+formatCLP(value):"sin precio"}</div>
+        ${gainPct!==null?`<div class="holding-gain ${gainPct>=0?"up":"down"}">${gainPct>=0?"+":""}${gainPct.toFixed(1)}%</div>`:""}
+      </div>
+      <div class="holding-actions">
+        <button class="btn-icon-sm" data-edit-holding="${h.id}" title="Editar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
+        <button class="btn-icon-sm" data-delete-holding="${h.id}" title="Eliminar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderAllocationLegend(alloc){
+  const el=document.getElementById("allocationLegend");
+  if(!alloc.length){el.innerHTML="";return;}
+  el.innerHTML=alloc.map((a,i)=>`<div class="legend-item"><span class="legend-dot" style="background:${ALLOC_COLORS[i%ALLOC_COLORS.length]}"></span>${escapeHtml(a.ticker)}<span class="pct">${a.pct.toFixed(1)}%</span></div>`).join("");
+}
+
+function resetHoldingForm(){
+  state.editingHoldingId=null;
+  document.getElementById("holdingId").value="";
+  document.getElementById("holdingTicker").value="";
+  document.getElementById("holdingShares").value="";
+  document.getElementById("holdingCost").value="";
+  document.getElementById("holdingDate").value="";
+  document.getElementById("holdingFormError").textContent="";
+}
+
+/* --- Gráfico de torta de la cartera --- */
+function renderPortfolioPie(stocksByTicker){
+  const emptyEl=document.getElementById("pieEmpty");
+  const host=document.getElementById("pieSvgHost");
+  const footEl=document.getElementById("pieFootnote");
+  const noteEl=document.getElementById("pieNote");
+  hidePieTooltip();
+
+  const vaciar=(mensaje)=>{
+    emptyEl.textContent=mensaje;emptyEl.style.display="block";
+    host.innerHTML="";footEl.textContent="";noteEl.textContent="";
+  };
+  if(!state.portfolio.length){vaciar("Agrega tus posiciones en Tu cartera y aquí vas a ver cómo se reparte tu portafolio.");return;}
+
+  const pie=computePortfolioPie(state.portfolio,stocksByTicker);
+  if(!pie.slices.length){vaciar("Ninguna de tus posiciones tiene precio hoy, así que todavía no se puede calcular el reparto.");return;}
+
+  emptyEl.style.display="none";
+  const arcs=buildPieArcs(pie.slices,100,100,92);
+  host.innerHTML='<svg class="pie-svg" viewBox="0 0 200 200" role="img" aria-label="Distribución de tu cartera por nemotécnico">'+
+    arcs.map((a,i)=>{
+      const attrs=`class="pie-slice" data-slice="${escapeHtml(a.ticker)}" data-pct="${a.pct}" fill="${PIE_COLORS[i%PIE_COLORS.length]}"`;
+      return a.full?`<circle cx="100" cy="100" r="92" ${attrs}/>`:`<path d="${a.d}" ${attrs}/>`;
+    }).join("")+'</svg>';
+  noteEl.textContent=pie.slices.length+" nemotécnico(s)";
+  footEl.textContent="Porcentaje sobre el valor de mercado actual de tu cartera."+(pie.sinPrecio.length?" No incluidas por no tener precio hoy: "+pie.sinPrecio.join(", ")+".":"");
+}
+function hidePieTooltip(){
+  const tip=document.getElementById("pieTooltip");
+  if(tip){tip.style.display="none";tip.dataset.current="";}
+  const wrap=document.getElementById("pieWrap");
+  if(!wrap)return;
+  wrap.querySelectorAll(".pie-slice.selected").forEach((el)=>el.classList.remove("selected"));
+  const svg=wrap.querySelector(".pie-svg");
+  if(svg)svg.classList.remove("has-selected");
+}
+function showPieTooltip(sliceEl,clientX,clientY){
+  const wrap=document.getElementById("pieWrap");
+  const tip=document.getElementById("pieTooltip");
+  const ticker=sliceEl.getAttribute("data-slice");
+  if(tip.dataset.current!==ticker){
+    tip.innerHTML=`<strong>${escapeHtml(ticker)}</strong> · ${formatPct(parseFloat(sliceEl.getAttribute("data-pct")))}`;
+    tip.dataset.current=ticker;
+    wrap.querySelectorAll(".pie-slice").forEach((el)=>el.classList.toggle("selected",el===sliceEl));
+    wrap.querySelector(".pie-svg").classList.add("has-selected");
+  }
+  tip.style.display="block";
+  const rect=wrap.getBoundingClientRect();
+  let left=clientX-rect.left+14;
+  const top=clientY-rect.top+14;
+  if(left+tip.offsetWidth>rect.width-4)left=Math.max(4,clientX-rect.left-tip.offsetWidth-14);
+  tip.style.left=left+"px";
+  tip.style.top=top+"px";
+}
+
+/* --- Análisis IA de cartera --- */
+function renderPortfolioAICard(){
+  const card=document.getElementById("portfolioAICard");
+  card.style.display=state.portfolio.length?"block":"none";
+  if(!state.portfolio.length)return;
+
+  const resultEl=document.getElementById("portfolioAIResult");
+  if(!state.portfolioAI){resultEl.innerHTML="";return;}
+
+  const ai=state.portfolioAI;
+  const riesgosHtml=ai.riesgos.length?`<ul>${ai.riesgos.map((r)=>`<li>${escapeHtml(r)}</li>`).join("")}</ul>`:"<p>Sin alertas de riesgo.</p>";
+  const sugerenciasHtml=ai.sugerencias.length?`<ul>${ai.sugerencias.map((s)=>`<li>${escapeHtml(s)}</li>`).join("")}</ul>`:"<p>Sin sugerencias adicionales.</p>";
+
+  resultEl.innerHTML=`
+    <div class="pai-timestamp">Último análisis: ${new Date(ai.timestamp).toLocaleString("es-CL")}</div>
+    ${ai.resumen?`<div class="pai-block"><h4>Resumen</h4><p>${escapeHtml(ai.resumen)}</p></div>`:""}
+    ${ai.concentracion?`<div class="pai-block"><h4>Concentración</h4><p>${escapeHtml(ai.concentracion)}</p></div>`:""}
+    <div class="pai-block"><h4>Riesgos</h4>${riesgosHtml}</div>
+    <div class="pai-block"><h4>Sugerencias</h4>${sugerenciasHtml}</div>
+  `;
+}
+
+function populateTickerDatalist(stocks){
+  const el=document.getElementById("tickerList");
+  el.innerHTML=stocks.map((s)=>`<option value="${s.nemo}">${escapeHtml(s.name)}</option>`).join("");
+}
+
+/* --- Segmentado (orden de la tabla) --- */
+document.getElementById("segmented").addEventListener("click",(e)=>{
+  const btn=e.target.closest("button[data-mode]");
+  if(!btn)return;
+  document.querySelectorAll("#segmented button").forEach((b)=>b.classList.remove("active"));
+  btn.classList.add("active");
+  state.sortMode=btn.dataset.mode;
+  state.sortColumn="score";
+  state.sortDirection="desc";
+  state.currentPage=1;
+  render();
+});
+
+/* --- Ordenar por columna (click en el encabezado) --- */
+document.querySelector("table.stocks thead").addEventListener("click",(e)=>{
+  const th=e.target.closest("th.sortable");
+  if(!th)return;
+  const col=th.dataset.col;
+  if(state.sortColumn===col){
+    state.sortDirection=state.sortDirection==="asc"?"desc":"asc";
+  }else{
+    state.sortColumn=col;
+    state.sortDirection=col==="nemo"?"asc":"desc";
+  }
+  state.currentPage=1;
+  render();
+});
+
+/* --- Buscador --- */
+document.getElementById("searchInput").addEventListener("input",(e)=>{
+  state.searchQuery=e.target.value;
+  state.currentPage=1;
+  render();
+});
+
+/* --- Chips de sector y favoritos --- */
+document.getElementById("sectorChips").addEventListener("click",(e)=>{
+  const sectorBtn=e.target.closest("[data-sector]");
+  const favBtn=e.target.closest("#chipFavoritos");
+  if(sectorBtn){
+    state.sectorFilter=sectorBtn.dataset.sector;
+    state.currentPage=1;
+    render();
+  }else if(favBtn){
+    state.showFavoritesOnly=!state.showFavoritesOnly;
+    state.currentPage=1;
+    render();
+  }
+});
+
+/* --- Favoritos (estrella) y fila expandible, delegados sobre la tabla --- */
+document.getElementById("stocksBody").addEventListener("click",(e)=>{
+  const starBtn=e.target.closest("[data-star]");
+  const expandBtn=e.target.closest("[data-expand]");
+  if(starBtn){
+    const nemo=starBtn.dataset.star.toUpperCase();
+    if(state.watchlist.includes(nemo)){
+      state.watchlist=state.watchlist.filter((t)=>t!==nemo);
+    }else{
+      state.watchlist=[...state.watchlist,nemo];
+    }
+    saveWatchlistToStorage();
+    render();
+  }else if(expandBtn){
+    const nemo=expandBtn.dataset.expand.toUpperCase();
+    if(state.expandedTickers.has(nemo)){
+      state.expandedTickers.delete(nemo);
+    }else{
+      state.expandedTickers.add(nemo);
+    }
+    render();
+  }
+});
+
+/* --- Exportar / importar todos los datos (respaldo) --- */
+const BACKUP_KEYS=["nemo_portfolio","nemo_dividend_log","nemo_ai_overlay","nemo_portfolio_ai","nemo_watchlist"];
+
+document.getElementById("btnExportData").addEventListener("click",()=>{
+  const backup={exportedAt:new Date().toISOString(),data:{}};
+  for(const key of BACKUP_KEYS){
+    const raw=localStorage.getItem(key);
+    if(raw!==null)backup.data[key]=raw;
+  }
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const fecha=new Date().toISOString().slice(0,10);
+  a.href=url;
+  a.download=`nemo-backup-${fecha}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("btnImportData").addEventListener("click",()=>{
+  document.getElementById("importFileInput").click();
+});
+
+document.getElementById("importFileInput").addEventListener("change",(e)=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result);
+      if(!parsed||typeof parsed.data!=="object")throw new Error("El archivo no tiene el formato esperado de un respaldo de Nemo.");
+      const confirmado=confirm("Esto va a reemplazar tu cartera, dividendos, favoritos y análisis IA actuales por los del respaldo. ¿Continuar?");
+      if(!confirmado)return;
+      for(const key of BACKUP_KEYS){
+        if(parsed.data[key]!==undefined)localStorage.setItem(key,parsed.data[key]);
+      }
+      loadPortfolioFromStorage();
+      loadDivLogFromStorage();
+      loadAIOverlayFromStorage();
+      loadPortfolioAIFromStorage();
+      loadWatchlistFromStorage();
+      render();
+      alert("Respaldo importado correctamente.");
+    }catch(err){
+      alert("No se pudo importar el archivo: "+err.message);
+    }
+    e.target.value="";
+  };
+  reader.readAsText(file);
+});
+
+/* --- Formulario de posiciones (agregar/editar) --- */
+document.getElementById("btnShowHoldingForm").addEventListener("click",()=>{
+  resetHoldingForm();
+  document.getElementById("holdingForm").classList.add("open");
+});
+document.getElementById("btnCancelHolding").addEventListener("click",()=>{
+  document.getElementById("holdingForm").classList.remove("open");
+  resetHoldingForm();
+});
+document.getElementById("btnSaveHolding").addEventListener("click",()=>{
+  const ticker=document.getElementById("holdingTicker").value.trim().toUpperCase();
+  const shares=parseFloat(document.getElementById("holdingShares").value);
+  const avgCost=parseFloat(document.getElementById("holdingCost").value);
+  const purchaseDate=document.getElementById("holdingDate").value||null;
+  const errEl=document.getElementById("holdingFormError");
+
+  if(!ticker){errEl.textContent="Escribe un ticker.";return;}
+  if(!shares||shares<=0){errEl.textContent="La cantidad de acciones debe ser mayor a 0.";return;}
+  if(!avgCost||avgCost<=0){errEl.textContent="El precio promedio debe ser mayor a 0.";return;}
+
+  if(state.editingHoldingId){
+    const h=state.portfolio.find((x)=>x.id===state.editingHoldingId);
+    if(h){h.ticker=ticker;h.shares=shares;h.avgCost=avgCost;h.purchaseDate=purchaseDate;}
+  }else{
+    state.portfolio.push({id:makeId(),ticker,shares,avgCost,purchaseDate});
+  }
+  savePortfolioToStorage();
+  document.getElementById("holdingForm").classList.remove("open");
+  resetHoldingForm();
+  render();
+});
+document.getElementById("portfolioList").addEventListener("click",(e)=>{
+  const editBtn=e.target.closest("[data-edit-holding]");
+  const delBtn=e.target.closest("[data-delete-holding]");
+  if(editBtn){
+    const h=state.portfolio.find((x)=>x.id===editBtn.dataset.editHolding);
+    if(!h)return;
+    state.editingHoldingId=h.id;
+    document.getElementById("holdingId").value=h.id;
+    document.getElementById("holdingTicker").value=h.ticker;
+    document.getElementById("holdingShares").value=h.shares;
+    document.getElementById("holdingCost").value=h.avgCost;
+    document.getElementById("holdingDate").value=h.purchaseDate||"";
+    document.getElementById("holdingForm").classList.add("open");
+  }else if(delBtn){
+    state.portfolio=state.portfolio.filter((x)=>x.id!==delBtn.dataset.deleteHolding);
+    savePortfolioToStorage();
+    render();
+  }
+});
+
+/* --- Gráfico de torta: tooltip al pasar el mouse (o tocar, en el celular) --- */
+(function(){
+  const wrap=document.getElementById("pieWrap");
+  const onMove=(e)=>{
+    const slice=e.target.closest&&e.target.closest(".pie-slice");
+    if(slice)showPieTooltip(slice,e.clientX,e.clientY);else hidePieTooltip();
+  };
+  wrap.addEventListener("mouseover",onMove);
+  wrap.addEventListener("mousemove",onMove);
+  wrap.addEventListener("click",onMove);
+  wrap.addEventListener("mouseleave",hidePieTooltip);
+  document.addEventListener("click",(e)=>{if(!wrap.contains(e.target))hidePieTooltip();});
+})();
+
+/* --- Consola IA --- */
+document.getElementById("btnCopyPrompt").addEventListener("click",async()=>{
+  const prompt=buildAIPrompt(state.data.stocks);
+  const btn=document.getElementById("btnCopyPrompt");
+  try{
+    await navigator.clipboard.writeText(prompt);
+    const original=btn.innerHTML;
+    btn.textContent="✓ Copiado";
+    setTimeout(()=>{btn.innerHTML=original;},1800);
+  }catch(e){
+    document.getElementById("aiStatus").className="ai-status err";
+    document.getElementById("aiStatus").textContent="No pude copiar automáticamente (permiso del navegador). Selecciona y copia el texto manualmente desde la consola de tu navegador, o intenta de nuevo.";
+  }
+});
+
+document.getElementById("btnProcess").addEventListener("click",()=>{
+  const textarea=document.getElementById("aiTextarea");
+  const statusEl=document.getElementById("aiStatus");
+  try{
+    const overlay=parseAIResponse(textarea.value);
+    const count=Object.keys(overlay).length;
+    if(count===0){throw new Error("El JSON se leyó bien pero no traía ningún ticker reconocible (revisa el campo 'nemo').");}
+    state.aiOverlay={...state.aiOverlay,...overlay};
+    saveAIOverlayToStorage();
+    render();
+    statusEl.className="ai-status ok";
+    statusEl.textContent=`✓ Se aplicó el análisis IA a ${count} instrumento(s). Se guardó en este navegador.`;
+    document.getElementById("aiSub").textContent="Último análisis IA: "+new Date().toLocaleString("es-CL");
+  }catch(e){
+    statusEl.className="ai-status err";
+    statusEl.textContent="⚠️ "+e.message;
+  }
+});
+
+/* --- Análisis IA de cartera --- */
+document.getElementById("btnCopyPortfolioPrompt").addEventListener("click",async()=>{
+  const stocksByTicker=indexStocksByTicker(state.data.stocks);
+  const prompt=buildPortfolioAIPrompt(state.portfolio,stocksByTicker);
+  const btn=document.getElementById("btnCopyPortfolioPrompt");
+  try{
+    await navigator.clipboard.writeText(prompt);
+    const original=btn.innerHTML;
+    btn.textContent="✓ Copiado";
+    setTimeout(()=>{btn.innerHTML=original;},1800);
+  }catch(e){
+    const statusEl=document.getElementById("portfolioAIStatus");
+    statusEl.className="ai-status err";
+    statusEl.textContent="No pude copiar automáticamente (permiso del navegador). Selecciona y copia el texto manualmente, o intenta de nuevo.";
+  }
+});
+
+document.getElementById("btnProcessPortfolio").addEventListener("click",()=>{
+  const textarea=document.getElementById("portfolioAITextarea");
+  const statusEl=document.getElementById("portfolioAIStatus");
+  try{
+    const parsed=parsePortfolioAIResponse(textarea.value);
+    state.portfolioAI={...parsed,timestamp:new Date().toISOString()};
+    savePortfolioAIToStorage();
+    render();
+    statusEl.className="ai-status ok";
+    statusEl.textContent="✓ Análisis de cartera actualizado. Se guardó en este navegador.";
+    textarea.value="";
+  }catch(e){
+    statusEl.className="ai-status err";
+    statusEl.textContent="⚠️ "+e.message;
+  }
+});
+
+/* --- Carga inicial --- */
+async function init(){
+  loadAIOverlayFromStorage();
+  loadPortfolioFromStorage();
+  loadDivLogFromStorage();
+  loadPortfolioAIFromStorage();
+  loadWatchlistFromStorage();
+  try{
+    const res=await fetch("./data/stocks.json",{cache:"no-store"});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    state.data=await res.json();
+    populateTickerDatalist(state.data.stocks);
+    render();
+  }catch(e){
+    document.getElementById("stocksBody").innerHTML=
+      '<tr><td colspan="6" style="text-align:center;color:var(--negative);padding:24px;">No se pudo cargar data/stocks.json ('+escapeHtml(e.message)+'). '+
+      'Si abriste este archivo con doble click, ábrelo en su lugar desde tu sitio publicado en GitHub Pages — los navegadores bloquean leer archivos locales así.</td></tr>';
+    document.getElementById("lastUpdated").textContent="Sin datos";
+  }
+}
+init();
+
+/* --- PWA: registrar el service worker (habilita instalar Nemo como app) --- */
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch((e)=>{
+      console.warn("No se pudo registrar el service worker (la app funciona igual, solo sin modo offline):",e);
+    });
+  });
+}
+</script>
+</body>
+</html>
