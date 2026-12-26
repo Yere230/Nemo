@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T00:57:19.872Z",
+  "lastUpdated": "2026-12-26T00:44:19.223Z",
   "source": "Yahoo Finance",
   "totalTickers": 41,
   "failedCount": 0,
@@ -90,7 +90,7 @@
         320.57,
         320.57,
         320.57,
-        313
+        320.57
       ],
       "scoreDividendo": 6.3,
       "scoreCrecimiento": 5.8,
@@ -177,7 +177,7 @@
         4786.5,
         4786.5,
         4786.5,
-        4792.9
+        4786.5
       ],
       "scoreDividendo": 6.5,
       "scoreCrecimiento": 6.1,
@@ -264,7 +264,7 @@
         60910,
         60910,
         60910,
-        59790
+        60910
       ],
       "scoreDividendo": 4.2,
       "scoreCrecimiento": 4.6,
@@ -351,7 +351,7 @@
         79.49,
         79.49,
         79.49,
-        78.4
+        79.49
       ],
       "scoreDividendo": 6.2,
       "scoreCrecimiento": 5.2,
@@ -438,7 +438,7 @@
         3430,
         3430,
         3430,
-        3174
+        3430
       ],
       "scoreDividendo": 2.5,
       "scoreCrecimiento": 2.7,
@@ -525,7 +525,7 @@
         4915,
         4915,
         4915,
-        4763.8
+        4915
       ],
       "scoreDividendo": 5.8,
       "scoreCrecimiento": 4.8,
@@ -612,7 +612,7 @@
         2123,
         2123,
         2123,
-        2199.9
+        2123
       ],
       "scoreDividendo": 7.3,
       "scoreCrecimiento": 6,
@@ -699,7 +699,7 @@
         1705,
         1705,
         1705,
-        1559
+        1705
       ],
       "scoreDividendo": 5.7,
       "scoreCrecimiento": 4.2,
@@ -786,7 +786,7 @@
         190.51,
         190.51,
         190.51,
-        188.2
+        190.51
       ],
       "scoreDividendo": 5.1,
       "scoreCrecimiento": 5.2,
@@ -873,7 +873,7 @@
         924,
         924,
         924,
-        905
+        924
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 3.7,
@@ -960,7 +960,7 @@
         150,
         150,
         150,
-        149.95
+        150
       ],
       "scoreDividendo": 7.2,
       "scoreCrecimiento": 6.5,
@@ -1047,7 +1047,7 @@
         890,
         890,
         890,
-        880
+        890
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.3,
@@ -1134,7 +1134,7 @@
         6321,
         6321,
         6321,
-        6218
+        6321
       ],
       "scoreDividendo": 4.8,
       "scoreCrecimiento": 6.9,
@@ -1221,7 +1221,7 @@
         2150,
         2150,
         2150,
-        1976
+        2150
       ],
       "scoreDividendo": 4,
       "scoreCrecimiento": 6.8,
@@ -1308,7 +1308,7 @@
         79.9,
         79.9,
         79.9,
-        81.51
+        79.9
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 7.1,
@@ -1395,7 +1395,7 @@
         86.25,
         86.25,
         86.25,
-        84
+        86.25
       ],
       "scoreDividendo": 6.6,
       "scoreCrecimiento": 5,
@@ -1482,7 +1482,7 @@
         5755,
         5755,
         5755,
-        5950.5
+        5755
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.7,
@@ -1569,7 +1569,7 @@
         6401,
         6401,
         6401,
-        6320
+        6401
       ],
       "scoreDividendo": 4.4,
       "scoreCrecimiento": 6.1,
@@ -1656,7 +1656,7 @@
         890,
         890,
         890,
-        889.99
+        890
       ],
       "scoreDividendo": 7.2,
       "scoreCrecimiento": 5.6,
@@ -1678,7 +1678,7 @@
       "earningsGrowthPct": 2.9,
       "revenueGrowthPct": 26.7,
       "roePct": 25.26,
-      "fiftyTwoWeekLow": 17200,
+      "fiftyTwoWeekLow": 17295,
       "fiftyTwoWeekHigh": 27984,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
@@ -1743,7 +1743,7 @@
         26454,
         26454,
         26454,
-        25950
+        26454
       ],
       "scoreDividendo": 5.1,
       "scoreCrecimiento": 6.6,
@@ -1830,7 +1830,7 @@
         23891,
         23891,
         23891,
-        23995
+        23891
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 4.5,
@@ -1917,7 +1917,7 @@
         25.63,
         25.63,
         25.63,
-        26.11
+        25.63
       ],
       "scoreDividendo": 3.5,
       "scoreCrecimiento": 7.8,
@@ -2004,7 +2004,7 @@
         3301.1,
         3301.1,
         3301.1,
-        3292.7
+        3301.1
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 7.2,
@@ -2091,7 +2091,7 @@
         3585.1,
         3585.1,
         3585.1,
-        3575.9
+        3585.1
       ],
       "scoreDividendo": 4.1,
       "scoreCrecimiento": 5.8,
@@ -2178,7 +2178,7 @@
         423,
         423,
         423,
-        424.99
+        423
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 6.5,
@@ -2265,7 +2265,7 @@
         1138,
         1138,
         1138,
-        1060
+        1138
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 4.1,
@@ -2352,7 +2352,7 @@
         110,
         110,
         110,
-        105.9
+        110
       ],
       "scoreDividendo": 3.1,
       "scoreCrecimiento": 3.7,
@@ -2439,7 +2439,7 @@
         250,
         250,
         250,
-        245.07
+        250
       ],
       "scoreDividendo": 4.5,
       "scoreCrecimiento": 4.3,
@@ -2526,7 +2526,7 @@
         49880,
         49880,
         49880,
-        49510
+        49880
       ],
       "scoreDividendo": 6.8,
       "scoreCrecimiento": 9.3,
@@ -2613,7 +2613,7 @@
         47.62,
         47.62,
         47.62,
-        47.9
+        47.62
       ],
       "scoreDividendo": 6.1,
       "scoreCrecimiento": 5.7,
@@ -2700,7 +2700,7 @@
         4821.6,
         4821.6,
         4821.6,
-        4693.9
+        4821.6
       ],
       "scoreDividendo": 3.9,
       "scoreCrecimiento": 5.4,
@@ -2786,7 +2786,7 @@
         4821.53,
         4880,
         4880,
-        4851
+        4880
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -2871,7 +2871,7 @@
         2183.56,
         2183.56,
         2183.56,
-        1932.98
+        2183.56
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -3071,7 +3071,7 @@
         1765.8,
         1765.8,
         1765.8,
-        1790.2
+        1765.8
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 7.3,
@@ -3158,7 +3158,7 @@
         620.1,
         620.1,
         620.1,
-        645
+        620.1
       ],
       "scoreDividendo": 8.2,
       "scoreCrecimiento": 3.6,
@@ -3261,7 +3261,7 @@
       "price": 1300,
       "currency": "CLP",
       "change": 1.5307697,
-      "dividendYieldPct": 6.27,
+      "dividendYieldPct": 3.14,
       "payoutRatioPct": 11.84,
       "debtToEquity": 25.188,
       "earningsGrowthPct": -68.5,
@@ -3332,9 +3332,9 @@
         1275,
         1275,
         1275,
-        1300
+        1275
       ],
-      "scoreDividendo": 6.7,
+      "scoreDividendo": 5.6,
       "scoreCrecimiento": 3,
       "fundamentalsWarning": null,
       "error": null
@@ -3354,7 +3354,7 @@
       "earningsGrowthPct": -8.2,
       "revenueGrowthPct": 14.2,
       "roePct": 11.52,
-      "fiftyTwoWeekLow": 360.22,
+      "fiftyTwoWeekLow": 363,
       "fiftyTwoWeekHigh": 450,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
@@ -3419,7 +3419,7 @@
         425.01,
         425.01,
         425.01,
-        420
+        425.01
       ],
       "scoreDividendo": 3.1,
       "scoreCrecimiento": 4.6,
@@ -3506,7 +3506,7 @@
         10300,
         10300,
         10300,
-        10600
+        10300
       ],
       "scoreDividendo": 6.7,
       "scoreCrecimiento": 6.8,
