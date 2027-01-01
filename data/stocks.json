@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T01:25:40.666Z",
+  "lastUpdated": "2027-01-01T01:44:39.408Z",
   "source": "Yahoo Finance",
   "totalTickers": 41,
   "failedCount": 0,
@@ -29,7 +29,6 @@
       "fiftyTwoWeekHigh": 400,
       "exDividendDate": "2026-12-07T00:00:00.000Z",
       "sparkline": [
-        335,
         335,
         335,
         335,
@@ -89,7 +88,7 @@
         320.57,
         320.57,
         320.57,
-        320
+        320.57
       ],
       "scoreDividendo": 6.3,
       "scoreCrecimiento": 5.8,
@@ -115,7 +114,6 @@
       "fiftyTwoWeekHigh": 5199.9,
       "exDividendDate": "2027-02-19T00:00:00.000Z",
       "sparkline": [
-        4699.9,
         4699.9,
         4699.9,
         4699.9,
@@ -175,7 +173,7 @@
         4786.5,
         4786.5,
         4786.5,
-        4880
+        4786.5
       ],
       "scoreDividendo": 6.5,
       "scoreCrecimiento": 6.1,
@@ -201,7 +199,6 @@
       "fiftyTwoWeekHigh": 68446,
       "exDividendDate": "2026-04-02T00:00:00.000Z",
       "sparkline": [
-        65600,
         65600,
         65600,
         65600,
@@ -261,7 +258,7 @@
         60910,
         60910,
         60910,
-        62349
+        60910
       ],
       "scoreDividendo": 4.2,
       "scoreCrecimiento": 4.6,
@@ -287,7 +284,6 @@
       "fiftyTwoWeekHigh": 84.4,
       "exDividendDate": "2026-04-30T00:00:00.000Z",
       "sparkline": [
-        81.82,
         81.82,
         81.82,
         81.82,
@@ -347,7 +343,7 @@
         79.49,
         79.49,
         79.49,
-        79.4
+        79.49
       ],
       "scoreDividendo": 6.2,
       "scoreCrecimiento": 5.2,
@@ -373,7 +369,6 @@
       "fiftyTwoWeekHigh": 8680,
       "exDividendDate": "2023-04-20T00:00:00.000Z",
       "sparkline": [
-        5390,
         5390,
         5390,
         5390,
@@ -433,7 +428,7 @@
         3430,
         3430,
         3430,
-        3121.9
+        3430
       ],
       "scoreDividendo": 2.5,
       "scoreCrecimiento": 2.7,
@@ -459,7 +454,6 @@
       "fiftyTwoWeekHigh": 6598.3,
       "exDividendDate": "2026-11-20T00:00:00.000Z",
       "sparkline": [
-        5330,
         5330,
         5330,
         5330,
@@ -519,7 +513,7 @@
         4915,
         4915,
         4915,
-        4740
+        4915
       ],
       "scoreDividendo": 5.8,
       "scoreCrecimiento": 4.8,
@@ -545,7 +539,6 @@
       "fiftyTwoWeekHigh": 2799.9,
       "exDividendDate": "2026-11-13T00:00:00.000Z",
       "sparkline": [
-        2240,
         2240,
         2240,
         2240,
@@ -605,7 +598,7 @@
         2123,
         2123,
         2123,
-        2130
+        2123
       ],
       "scoreDividendo": 7.3,
       "scoreCrecimiento": 6,
@@ -631,7 +624,6 @@
       "fiftyTwoWeekHigh": 3238,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        2090,
         2090,
         2090,
         2090,
@@ -691,7 +683,7 @@
         1705,
         1705,
         1705,
-        1553
+        1705
       ],
       "scoreDividendo": 5.7,
       "scoreCrecimiento": 4.2,
@@ -717,7 +709,6 @@
       "fiftyTwoWeekHigh": 200.7,
       "exDividendDate": "2026-03-20T00:00:00.000Z",
       "sparkline": [
-        197.9,
         197.9,
         197.9,
         197.9,
@@ -777,7 +768,7 @@
         190.51,
         190.51,
         190.51,
-        189.7
+        190.51
       ],
       "scoreDividendo": 5.1,
       "scoreCrecimiento": 5.2,
@@ -803,7 +794,6 @@
       "fiftyTwoWeekHigh": 1500,
       "exDividendDate": "2026-05-07T00:00:00.000Z",
       "sparkline": [
-        957,
         957,
         957,
         957,
@@ -863,7 +853,7 @@
         924,
         924,
         924,
-        923
+        924
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 3.7,
@@ -889,7 +879,6 @@
       "fiftyTwoWeekHigh": 159.67,
       "exDividendDate": "2026-12-03T00:00:00.000Z",
       "sparkline": [
-        148,
         148,
         148,
         148,
@@ -949,7 +938,7 @@
         150,
         150,
         150,
-        151
+        150
       ],
       "scoreDividendo": 7.2,
       "scoreCrecimiento": 6.5,
@@ -975,7 +964,6 @@
       "fiftyTwoWeekHigh": 1056,
       "exDividendDate": "2027-03-23T00:00:00.000Z",
       "sparkline": [
-        930,
         930,
         930,
         930,
@@ -1035,7 +1023,7 @@
         890,
         890,
         890,
-        852
+        890
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.3,
@@ -1061,7 +1049,6 @@
       "fiftyTwoWeekHigh": 7949,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        6430,
         6430,
         6430,
         6430,
@@ -1121,7 +1108,7 @@
         6321,
         6321,
         6321,
-        6302
+        6321
       ],
       "scoreDividendo": 4.8,
       "scoreCrecimiento": 6.9,
@@ -1147,7 +1134,6 @@
       "fiftyTwoWeekHigh": 2270,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        1855,
         1855,
         1855,
         1855,
@@ -1207,7 +1193,7 @@
         2150,
         2150,
         2150,
-        1979.9
+        2150
       ],
       "scoreDividendo": 4,
       "scoreCrecimiento": 6.8,
@@ -1233,7 +1219,6 @@
       "fiftyTwoWeekHigh": 93.39,
       "exDividendDate": "2027-01-18T00:00:00.000Z",
       "sparkline": [
-        90,
         90,
         90,
         90,
@@ -1293,7 +1278,7 @@
         79.9,
         79.9,
         79.9,
-        81.9
+        79.9
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 7.1,
@@ -1319,7 +1304,6 @@
       "fiftyTwoWeekHigh": 89,
       "exDividendDate": "2027-01-18T00:00:00.000Z",
       "sparkline": [
-        81.53,
         81.53,
         81.53,
         81.53,
@@ -1379,7 +1363,7 @@
         86.25,
         86.25,
         86.25,
-        83.7
+        86.25
       ],
       "scoreDividendo": 6.6,
       "scoreCrecimiento": 5,
@@ -1405,7 +1389,6 @@
       "fiftyTwoWeekHigh": 6300,
       "exDividendDate": "2027-01-28T00:00:00.000Z",
       "sparkline": [
-        3977,
         3977,
         3977,
         3977,
@@ -1465,7 +1448,7 @@
         5755,
         5755,
         5755,
-        5980
+        5755
       ],
       "scoreDividendo": 6,
       "scoreCrecimiento": 4.7,
@@ -1491,7 +1474,6 @@
       "fiftyTwoWeekHigh": 6948.5,
       "exDividendDate": "2026-10-16T00:00:00.000Z",
       "sparkline": [
-        6599,
         6599,
         6599,
         6450,
@@ -1551,7 +1533,7 @@
         6401,
         6401,
         6401,
-        6475
+        6401
       ],
       "scoreDividendo": 4.4,
       "scoreCrecimiento": 6.1,
@@ -1577,7 +1559,6 @@
       "fiftyTwoWeekHigh": 1150,
       "exDividendDate": "2026-12-11T00:00:00.000Z",
       "sparkline": [
-        955.57,
         955.57,
         955.57,
         955.57,
@@ -1637,7 +1618,7 @@
         890,
         890,
         890,
-        905.64
+        890
       ],
       "scoreDividendo": 7.2,
       "scoreCrecimiento": 5.6,
@@ -1663,7 +1644,6 @@
       "fiftyTwoWeekHigh": 27984,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        25000,
         25000,
         25000,
         25000,
@@ -1723,7 +1703,7 @@
         26454,
         26454,
         26454,
-        26800
+        26454
       ],
       "scoreDividendo": 5.1,
       "scoreCrecimiento": 6.6,
@@ -1749,7 +1729,6 @@
       "fiftyTwoWeekHigh": 25887,
       "exDividendDate": "2026-04-15T00:00:00.000Z",
       "sparkline": [
-        24200,
         24200,
         24200,
         24200,
@@ -1809,7 +1788,7 @@
         23891,
         23891,
         23891,
-        24449
+        23891
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 4.5,
@@ -1835,7 +1814,6 @@
       "fiftyTwoWeekHigh": 30,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        24.78,
         24.78,
         24.78,
         24.78,
@@ -1895,7 +1873,7 @@
         25.63,
         25.63,
         25.63,
-        26
+        25.63
       ],
       "scoreDividendo": 3.5,
       "scoreCrecimiento": 7.8,
@@ -1921,7 +1899,6 @@
       "fiftyTwoWeekHigh": 4700,
       "exDividendDate": "2026-09-10T00:00:00.000Z",
       "sparkline": [
-        3900,
         3900,
         3900,
         3900,
@@ -1981,7 +1958,7 @@
         3301.1,
         3301.1,
         3301.1,
-        3324.9
+        3301.1
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 7.2,
@@ -2007,7 +1984,6 @@
       "fiftyTwoWeekHigh": 4596.3,
       "exDividendDate": "2026-04-24T00:00:00.000Z",
       "sparkline": [
-        3900,
         3900,
         3900,
         3900,
@@ -2067,7 +2043,7 @@
         3585.1,
         3585.1,
         3585.1,
-        3500
+        3585.1
       ],
       "scoreDividendo": 4.1,
       "scoreCrecimiento": 5.8,
@@ -2093,7 +2069,6 @@
       "fiftyTwoWeekHigh": 472.99,
       "exDividendDate": "2026-05-22T00:00:00.000Z",
       "sparkline": [
-        442,
         442,
         442,
         442,
@@ -2153,7 +2128,7 @@
         423,
         423,
         423,
-        414.5
+        423
       ],
       "scoreDividendo": 3.6,
       "scoreCrecimiento": 6.5,
@@ -2179,7 +2154,6 @@
       "fiftyTwoWeekHigh": 1499.9,
       "exDividendDate": "2026-04-20T00:00:00.000Z",
       "sparkline": [
-        1315,
         1315,
         1315,
         1315,
@@ -2239,7 +2213,7 @@
         1138,
         1138,
         1138,
-        1060
+        1138
       ],
       "scoreDividendo": 5.3,
       "scoreCrecimiento": 4.1,
@@ -2265,7 +2239,6 @@
       "fiftyTwoWeekHigh": 166.5,
       "exDividendDate": "2026-08-28T00:00:00.000Z",
       "sparkline": [
-        117.5,
         117.5,
         117.5,
         117.5,
@@ -2325,7 +2298,7 @@
         110,
         110,
         110,
-        103
+        110
       ],
       "scoreDividendo": 3.1,
       "scoreCrecimiento": 3.7,
@@ -2347,11 +2320,10 @@
       "earningsGrowthPct": 3.1,
       "revenueGrowthPct": 10.8,
       "roePct": 3.53,
-      "fiftyTwoWeekLow": 243,
+      "fiftyTwoWeekLow": 240,
       "fiftyTwoWeekHigh": 356,
       "exDividendDate": "2026-04-20T00:00:00.000Z",
       "sparkline": [
-        295,
         295,
         295,
         295,
@@ -2411,7 +2383,7 @@
         250,
         250,
         250,
-        247
+        250
       ],
       "scoreDividendo": 4.5,
       "scoreCrecimiento": 4.3,
@@ -2437,7 +2409,6 @@
       "fiftyTwoWeekHigh": 86900,
       "exDividendDate": "2026-09-07T00:00:00.000Z",
       "sparkline": [
-        65450,
         64300,
         64900,
         63000,
@@ -2497,7 +2468,7 @@
         49880,
         49880,
         49880,
-        48700
+        49880
       ],
       "scoreDividendo": 6.8,
       "scoreCrecimiento": 9.3,
@@ -2523,7 +2494,6 @@
       "fiftyTwoWeekHigh": 54.8,
       "exDividendDate": "2026-06-01T00:00:00.000Z",
       "sparkline": [
-        46.51,
         46.51,
         46.51,
         46.51,
@@ -2583,7 +2553,7 @@
         47.62,
         47.62,
         47.62,
-        48.5
+        47.62
       ],
       "scoreDividendo": 6.1,
       "scoreCrecimiento": 5.7,
@@ -2609,7 +2579,6 @@
       "fiftyTwoWeekHigh": 4937.2,
       "exDividendDate": "2026-12-18T00:00:00.000Z",
       "sparkline": [
-        4620,
         4620,
         4620,
         4620,
@@ -2669,7 +2638,7 @@
         4821.6,
         4821.6,
         4821.6,
-        4723.2
+        4821.6
       ],
       "scoreDividendo": 3.9,
       "scoreCrecimiento": 5.4,
@@ -2695,7 +2664,6 @@
       "fiftyTwoWeekHigh": 5588.4,
       "exDividendDate": null,
       "sparkline": [
-        5035.4,
         5035.4,
         5035.4,
         5035.4,
@@ -2754,7 +2722,7 @@
         4880,
         4880,
         4880,
-        4836.9
+        4880
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -2838,8 +2806,7 @@
         2183.56,
         2183.56,
         2183.56,
-        2183.56,
-        1950
+        2183.56
       ],
       "scoreDividendo": 0,
       "scoreCrecimiento": null,
@@ -2891,7 +2858,6 @@
       "fiftyTwoWeekHigh": 1300,
       "exDividendDate": null,
       "sparkline": [
-        1276.6,
         1277,
         1277.3,
         1277.3,
@@ -2982,7 +2948,6 @@
         1700,
         1700,
         1700,
-        1700,
         1758.6,
         1758,
         1762,
@@ -3037,7 +3002,7 @@
         1765.8,
         1765.8,
         1765.8,
-        1820
+        1765.8
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 7.3,
@@ -3063,7 +3028,6 @@
       "fiftyTwoWeekHigh": 643,
       "exDividendDate": "2027-01-11T00:00:00.000Z",
       "sparkline": [
-        592,
         592,
         592,
         592,
@@ -3123,7 +3087,7 @@
         620.1,
         620.1,
         620.1,
-        643
+        620.1
       ],
       "scoreDividendo": 8.2,
       "scoreCrecimiento": 3.6,
@@ -3149,7 +3113,6 @@
       "fiftyTwoWeekHigh": 27090,
       "exDividendDate": null,
       "sparkline": [
-        21900,
         22000,
         21900,
         22210.62,
@@ -3240,7 +3203,6 @@
         1391,
         1391,
         1391,
-        1391,
         1469.9,
         1447.6,
         1430.9,
@@ -3295,7 +3257,7 @@
         1275,
         1275,
         1275,
-        1335.1
+        1275
       ],
       "scoreDividendo": 5.6,
       "scoreCrecimiento": 3,
@@ -3321,7 +3283,6 @@
       "fiftyTwoWeekHigh": 450,
       "exDividendDate": "2026-05-08T00:00:00.000Z",
       "sparkline": [
-        421.55,
         421.55,
         421.55,
         421.55,
@@ -3381,7 +3342,7 @@
         425.01,
         425.01,
         425.01,
-        410.92
+        425.01
       ],
       "scoreDividendo": 3.1,
       "scoreCrecimiento": 4.6,
@@ -3407,7 +3368,6 @@
       "fiftyTwoWeekHigh": 10675,
       "exDividendDate": "2026-12-16T00:00:00.000Z",
       "sparkline": [
-        8850,
         8850,
         8850,
         8850,
@@ -3467,7 +3427,7 @@
         10300,
         10300,
         10300,
-        10584
+        10300
       ],
       "scoreDividendo": 6.7,
       "scoreCrecimiento": 6.8,
